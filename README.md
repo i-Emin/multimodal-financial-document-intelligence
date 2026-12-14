@@ -34,8 +34,13 @@ The final repository will include notebooks, package versions, fixed seeds, data
 Do not commit downloaded data, credentials, or user/company financial documents. Check dataset/model terms before use.
 
 ## Milestones
-- [ ] Verify dataset and inspect 20–30 real records.
-- [ ] Implement minimal working baseline.
+- [x] Verify direct dataset access and inspect 24 sampled QA records and three contract document images (limited audit; see docs/dataset_audit.md).
+- [ ] Execute baseline on Colab GPU (code drafted: notebooks/01_colab_baseline_ocr_vs_image.ipynb; not yet run).
 - [ ] Validate output against ground truth.
 - [ ] Add evidence-grounded verification and ablation.
 - [ ] Report, demonstration and final reproducibility check.
+
+## Current notebook status (14 December 2026)
+- [Dataset audit notebook](notebooks/00_dataset_audit.ipynb): direct validation of dataset access, recorded Colab outputs.
+- [Baseline comparison notebook](notebooks/01_colab_baseline_ocr_vs_image.ipynb): **code only**, OCR-text versus document-image question answering using the same quantized Qwen2.5-VL-3B checkpoint. Not run on Colab GPU yet.
+- [Baseline protocol](docs/baseline_protocol.md), [answer metrics](src/metrics.py), and [unit tests](tests/test_metrics.py).
