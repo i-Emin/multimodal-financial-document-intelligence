@@ -18,7 +18,7 @@ Audit date: 14 December 2026. Scope: official repository inspection and the Cola
 - No sampled QA field was blank, no question ID repeated, and no document ID crossed splits. Each document ID appeared eight times because it has eight sampled questions. These are sample-only findings, not full-corpus integrity results.
 - No evidence, bounding-box, page or span key appeared in the sampled QA schema. Twelve answers contained digits (contract numbers, dates and VKNs); the sampled questions did not reach contract monetary fields.
 - Three direct image URLs loaded and displayed with QA pairs. Their sizes were 2480×3508, 2480×3590 and 2480×3508 pixels, all RGB.
-- The install cell reported a dependency conflict because `requests==2.32.3` was below Colab's required `2.34.2`. The pin has been updated to `2.34.2`; this correction has not yet been rerun in Colab.
+- The first Colab run reported a dependency conflict with `requests==2.32.3`. After the pin was updated to `2.34.2`, the saved second run completed the install cell (execution 5) with no output, followed by successful audit and image cells (executions 6–8).
 
 ## Notebook method
 
