@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dataset audit: downloaded public data and private documents
+data/
+datasets/
+private_documents/
+*.pdf
+*.png
+*.jpg
+*.jpeg
