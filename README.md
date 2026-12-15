@@ -39,7 +39,8 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [x] Rerun amount scoring and save prediction CSV and summary JSON in `results/baseline_smoke/`.
 - [x] Run the evidence verification smoke test and save decisions; the first verifier did not improve reliability.
 - [x] Diagnose OCR failures and freeze a more conservative multi-layout verifier on six development documents.
-- [ ] Run the frozen verifier on six new validation documents, then expand evaluation.
+- [x] Run the frozen verifier on six new validation documents and save predictions and decisions.
+- [ ] Expand validation, ablation and degraded-input tests before final evaluation.
 - [ ] Report, demonstration and final reproducibility check.
 
 ## Current notebook status (15 December 2026)
@@ -48,4 +49,4 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [Baseline protocol](docs/baseline_protocol.md), [answer metrics](src/metrics.py), and [unit tests](tests/test_metrics.py).
 - [Evidence verification notebook](notebooks/02_evidence_verification.ipynb), [protocol](docs/verification_protocol.md), and [verifier tests](tests/test_verification.py): run on Colab CPU; observed decisions in `results/verification_smoke/`. First verifier failed to catch the OCR errors.
 - [OCR failure diagnostic notebook](notebooks/03_ocr_failure_diagnostics.ipynb): run on CPU; summary in [failure analysis](docs/ocr_failure_analysis.md).
-- [Fresh-document validation notebook](notebooks/04_fresh_validation_multilayout.ipynb): prepared for GPU execution; the revised verifier has not yet been tested on new documents.
+- [Fresh-document validation notebook](notebooks/04_fresh_validation_multilayout.ipynb): executed on GPU; see [fresh-document results](docs/verification_v2_results.md) and `results/verification_v2_fresh/`.
