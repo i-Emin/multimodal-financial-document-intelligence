@@ -24,7 +24,7 @@ Note: The project must demonstrate that each modality contributes beyond a singl
 5. Missing / blurred / conflicting input tests.
 6. Accuracy, numeric consistency, latency and failure analysis.
 
-Results are **not yet available**. No training or evaluation is claimed in this README.
+A 12-question validation smoke test has been run on Colab GPU. See [baseline protocol and observed results](docs/baseline_protocol.md). These results are preliminary; no training or held-out test evaluation is claimed.
 
 ## Reproducibility
 The final repository will include notebooks, package versions, fixed seeds, data-access instructions, test scripts, configuration, anonymized results, and an executable demo.
@@ -35,12 +35,12 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 
 ## Milestones
 - [x] Verify direct dataset access and inspect 24 sampled QA records and three contract document images (limited audit; see docs/dataset_audit.md).
-- [ ] Execute baseline on Colab GPU (code drafted: notebooks/01_colab_baseline_ocr_vs_image.ipynb; not yet run).
-- [ ] Validate output against ground truth.
+- [x] Execute a 12-question validation smoke test on Colab GPU across invoice, offer and contract documents.
+- [ ] Rerun corrected amount scoring and save predictions/summary as repository artifacts.
 - [ ] Add evidence-grounded verification and ablation.
 - [ ] Report, demonstration and final reproducibility check.
 
-## Current notebook status (14 December 2026)
+## Current notebook status (15 December 2026)
 - [Dataset audit notebook](notebooks/00_dataset_audit.ipynb): direct validation of dataset access, recorded Colab outputs.
-- [Baseline comparison notebook](notebooks/01_colab_baseline_ocr_vs_image.ipynb): **code only**, OCR-text versus document-image question answering using the same quantized Qwen2.5-VL-3B checkpoint. Not run on Colab GPU yet.
+- [Baseline comparison notebook](notebooks/01_colab_baseline_ocr_vs_image.ipynb): executed on Colab GPU for a small validation comparison using the same quantized Qwen2.5-VL-3B checkpoint. Corrected numeric scoring cell awaits rerun.
 - [Baseline protocol](docs/baseline_protocol.md), [answer metrics](src/metrics.py), and [unit tests](tests/test_metrics.py).
