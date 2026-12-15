@@ -1,0 +1,42 @@
+{
+  "split": "validation",
+  "document_offset": 2,
+  "documents": 6,
+  "summary": {
+    "ocr": {
+      "n": 12,
+      "baseline_amount_accuracy": 0.5833333333333334,
+      "coverage": 0.5,
+      "accepted_accuracy": 1.0,
+      "wrong_answer_contradicted": 2,
+      "wrong_answer_abstained": 3,
+      "correct_answer_false_contradiction": 0,
+      "mean_model_latency_s": 1.6500000000000001
+    },
+    "image": {
+      "n": 12,
+      "baseline_amount_accuracy": 0.6666666666666666,
+      "coverage": 0.4166666666666667,
+      "accepted_accuracy": 1.0,
+      "wrong_answer_contradicted": 2,
+      "wrong_answer_abstained": 2,
+      "correct_answer_false_contradiction": 0,
+      "mean_model_latency_s": 2.2825
+    }
+  },
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "seed": 42,
+  "repo_commit": "48ed7be7f8f4b0449c6b4b3db6e6c4afa2979f1b",
+  "versions": {
+    "transformers": "4.57.6",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.51.0",
+    "qwen-vl-utils": "0.0.14",
+    "pytesseract": "0.3.13",
+    "pandas": "2.2.3",
+    "Pillow": "13.0.0",
+    "requests": "2.34.2"
+  },
+  "tesseract_version": "5.3.4"
+}
