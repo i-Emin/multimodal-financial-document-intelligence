@@ -37,10 +37,11 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [x] Verify direct dataset access and inspect 24 sampled QA records and three contract document images (limited audit; see docs/dataset_audit.md).
 - [x] Execute a 12-question validation smoke test on Colab GPU across invoice, offer and contract documents.
 - [x] Rerun amount scoring and save prediction CSV and summary JSON in `results/baseline_smoke/`.
-- [ ] Add evidence-grounded verification and ablation.
+- [ ] Run the prepared evidence verification and ablation notebook; inspect saved decisions and expand validation sample.
 - [ ] Report, demonstration and final reproducibility check.
 
 ## Current notebook status (15 December 2026)
 - [Dataset audit notebook](notebooks/00_dataset_audit.ipynb): direct validation of dataset access, recorded Colab outputs.
 - [Baseline comparison notebook](notebooks/01_colab_baseline_ocr_vs_image.ipynb): executed on Colab GPU for a small validation comparison using the same quantized Qwen2.5-VL-3B checkpoint. Corrected numeric scoring was rerun; validation smoke-test artifacts are committed.
 - [Baseline protocol](docs/baseline_protocol.md), [answer metrics](src/metrics.py), and [unit tests](tests/test_metrics.py).
+- [Evidence verification notebook](notebooks/02_evidence_verification.ipynb), [protocol](docs/verification_protocol.md), and [verifier tests](tests/test_verification.py): prepared and locally tested; Colab experiment pending.
