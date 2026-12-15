@@ -1,0 +1,37 @@
+document_id,document_type,field,question,psm,reference,ocr_prediction,reference_visible_anywhere,prediction_visible_anywhere,candidate_count,evidence_status,evidence_amount,evidence_span
+invoice_000002,invoice,vat_total,Toplam KDV tutarı kaçtır?,3,"₺2.333,24","Toplam KDV tutarı 2.333,24 TL'dir.",True,True,10,ambiguous_evidence,,
+invoice_000002,invoice,vat_total,Toplam KDV tutarı kaçtır?,6,"₺2.333,24","Toplam KDV tutarı 2.333,24 TL'dir.",True,True,10,found,2333.24,"Toplam KDV »2.333,24"
+invoice_000002,invoice,vat_total,Toplam KDV tutarı kaçtır?,11,"₺2.333,24","Toplam KDV tutarı 2.333,24 TL'dir.",True,True,9,no_evidence,,
+invoice_000002,invoice,payable_amount,Ödenecek tutar kaçtır?,3,"₺13.999,40","13.999,40",True,True,10,found,13999.40,"Genel Toplam »13.999,40"
+invoice_000002,invoice,payable_amount,Ödenecek tutar kaçtır?,6,"₺13.999,40","13.999,40",True,True,10,found,13999.40,"Genel Toplam »13.999,40"
+invoice_000002,invoice,payable_amount,Ödenecek tutar kaçtır?,11,"₺13.999,40","13.999,40",True,True,9,no_evidence,,
+invoice_000005,invoice,vat_total,Toplam KDV tutarı kaçtır?,3,"₺5.028,66","5.028,66 TL",True,True,10,ambiguous_evidence,,
+invoice_000005,invoice,vat_total,Toplam KDV tutarı kaçtır?,6,"₺5.028,66","5.028,66 TL",True,True,10,found,5028.66,"Toplam KDV b5.028,66"
+invoice_000005,invoice,vat_total,Toplam KDV tutarı kaçtır?,11,"₺5.028,66","5.028,66 TL",True,True,9,no_evidence,,
+invoice_000005,invoice,payable_amount,Ödenecek tutar kaçtır?,3,"₺30.171,96","30.171,96 TL",True,True,10,found,30171.96,"Genel Toplam »30.171,96"
+invoice_000005,invoice,payable_amount,Ödenecek tutar kaçtır?,6,"₺30.171,96","30.171,96 TL",True,True,10,found,30171.96,"Genel Toplam »30.171,96"
+invoice_000005,invoice,payable_amount,Ödenecek tutar kaçtır?,11,"₺30.171,96","30.171,96 TL",True,True,9,no_evidence,,
+offer_000008,offer,subtotal,Ara toplam kaç TL’dir?,3,"₺15.347.143,41","15.347.143,41 TL",True,True,30,no_evidence,,
+offer_000008,offer,subtotal,Ara toplam kaç TL’dir?,6,"₺15.347.143,41","15.347.143,41 TL",True,True,30,found,15347143.41,"Ara Toplam v15.347.143,41"
+offer_000008,offer,subtotal,Ara toplam kaç TL’dir?,11,"₺15.347.143,41","15.347.143,41 TL",True,True,30,no_evidence,,
+offer_000008,offer,total_discount,Toplam iskonto kaç TL’dir?,3,"₺2.710.503,59","Toplam iskonto 2.710.503,59 TL'dir.",True,True,30,no_evidence,,
+offer_000008,offer,total_discount,Toplam iskonto kaç TL’dir?,6,"₺2.710.503,59","Toplam iskonto 2.710.503,59 TL'dir.",True,True,30,no_evidence,,
+offer_000008,offer,total_discount,Toplam iskonto kaç TL’dir?,11,"₺2.710.503,59","Toplam iskonto 2.710.503,59 TL'dir.",True,True,30,no_evidence,,
+offer_000014,offer,subtotal,Ara toplam kaç TL’dir?,3,"₺1.483.485,08","1.483.485,08 TL",True,True,26,no_evidence,,
+offer_000014,offer,subtotal,Ara toplam kaç TL’dir?,6,"₺1.483.485,08","1.483.485,08 TL",True,True,26,found,1483485.08,"Ara Toplam v1.483.485,08"
+offer_000014,offer,subtotal,Ara toplam kaç TL’dir?,11,"₺1.483.485,08","1.483.485,08 TL",True,True,26,no_evidence,,
+offer_000014,offer,total_discount,Toplam iskonto kaç TL’dir?,3,"₺292.487,46","Toplam iskonto 292.487,46 TL'dir.",True,True,26,no_evidence,,
+offer_000014,offer,total_discount,Toplam iskonto kaç TL’dir?,6,"₺292.487,46","Toplam iskonto 292.487,46 TL'dir.",False,False,26,no_evidence,,
+offer_000014,offer,total_discount,Toplam iskonto kaç TL’dir?,11,"₺292.487,46","Toplam iskonto 292.487,46 TL'dir.",True,True,26,no_evidence,,
+contract_000001,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,3,"₺1.503.900,14","1.503.900,14 TL",True,True,4,found,1503900.14,"Sözleşme Bedeli #1.503.900,14"
+contract_000001,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,6,"₺1.503.900,14","1.503.900,14 TL",True,True,4,found,1503900.14,"Sözleşme Bedeli #1.503.900,14"
+contract_000001,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,11,"₺1.503.900,14","1.503.900,14 TL",True,True,4,found,1503900.14,"Sözleşme bedeli #1.503.900,14 olup ödeme koşulları bu sözleşmede belirtilen esaslara göre uygulanır."
+contract_000001,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,3,"₺75.195,01","575.195,01 TL",False,True,4,ambiguous_evidence,,
+contract_000001,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,6,"₺75.195,01","575.195,01 TL",False,True,4,ambiguous_evidence,,
+contract_000001,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,11,"₺75.195,01","575.195,01 TL",True,False,4,found,5195.01,"Cezai şart tutarı 57/5.195,01 olarak belirlenmiştir."
+contract_000010,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,3,"₺424.291,56","4424.291,56 TL",False,True,3,ambiguous_evidence,,
+contract_000010,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,6,"₺424.291,56","4424.291,56 TL",False,True,3,ambiguous_evidence,,
+contract_000010,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,11,"₺424.291,56","4424.291,56 TL",True,True,3,found,4424291.56,"Madde 3 - Sözleşme BedeliSözleşme bedeli 4424.291,56 olup ödeme koşulları bu sözleşmede"
+contract_000010,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,3,"₺12.728,75","512.728,75 TL",False,True,3,found,512728.75,"Cezai Şart Tutarı 512.728,75"
+contract_000010,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,6,"₺12.728,75","512.728,75 TL",False,True,3,found,512728.75,"Cezai Şart Tutarı 512.728,75"
+contract_000010,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,11,"₺12.728,75","512.728,75 TL",True,False,3,no_evidence,,
