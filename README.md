@@ -38,7 +38,7 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [x] Execute a 12-question validation smoke test on Colab GPU across invoice, offer and contract documents.
 - [x] Rerun amount scoring and save prediction CSV and summary JSON in `results/baseline_smoke/`.
 - [x] Run the evidence verification smoke test and save decisions; the first verifier did not improve reliability.
-- [ ] Redesign evidence checking and evaluate on new validation documents.
+- [ ] Run OCR failure diagnostics, redesign evidence checking, and evaluate on new validation documents.
 - [ ] Report, demonstration and final reproducibility check.
 
 ## Current notebook status (15 December 2026)
@@ -46,3 +46,4 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [Baseline comparison notebook](notebooks/01_colab_baseline_ocr_vs_image.ipynb): executed on Colab GPU for a small validation comparison using the same quantized Qwen2.5-VL-3B checkpoint. Corrected numeric scoring was rerun; validation smoke-test artifacts are committed.
 - [Baseline protocol](docs/baseline_protocol.md), [answer metrics](src/metrics.py), and [unit tests](tests/test_metrics.py).
 - [Evidence verification notebook](notebooks/02_evidence_verification.ipynb), [protocol](docs/verification_protocol.md), and [verifier tests](tests/test_verification.py): run on Colab CPU; observed decisions in `results/verification_smoke/`. First verifier failed to catch the OCR errors.
+- [OCR failure diagnostic notebook](notebooks/03_ocr_failure_diagnostics.ipynb): prepared for CPU execution; saves OCR text from three segmentation modes for the six development documents.
