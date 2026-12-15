@@ -16,7 +16,7 @@ The [diagnostic table](../results/ocr_diagnostics/diagnosis.csv) is from six **d
 
 On the **same development documents**, this rule supports seven correct answers and abstains on the other five in each arm. It abstains on all three wrong OCR answers and does not falsely contradict the correct image answers. This is an in-sample design check, **not independent evidence of improvement**. PSM 3/6 agreement alone would still be vulnerable to their shared errors.
 
-The rule and sample selection are frozen for [the next-document validation notebook](../notebooks/04_fresh_validation_multilayout.ipynb). That notebook skips the first two documents per type, runs the same model on the next two per type, and measures baseline amount accuracy, verifier coverage, accuracy among supported answers, false contradictions and abstentions. It has not yet been run. Do not tune the rule on that run and present it as an unbiased test score.
+The rule and sample selection are frozen for [the next-document validation notebook](../notebooks/04_fresh_validation_multilayout.ipynb). That notebook skips the first two documents per type, runs the same model on the next two per type, and measures baseline amount accuracy, verifier coverage, accuracy among supported answers, false contradictions and abstentions. It has now been run; see [fresh-document results](verification_v2_results.md). Do not tune the rule on that run and present the same six documents as a second independent test.
 
 ## Remaining limitations
 
