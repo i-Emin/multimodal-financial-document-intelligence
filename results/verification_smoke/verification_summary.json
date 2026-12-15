@@ -1,0 +1,64 @@
+{
+  "source_split": "validation",
+  "baseline_rows": 12,
+  "summary": {
+    "ocr": {
+      "n": 12,
+      "baseline_accuracy": 0.75,
+      "coverage": 0.3333333333333333,
+      "accepted_accuracy": 0.75,
+      "contradicted": 0,
+      "insufficient_evidence": 8,
+      "wrong_answer_rejection": 0.0,
+      "correct_answer_false_rejection": 0.0
+    },
+    "image": {
+      "n": 12,
+      "baseline_accuracy": 1.0,
+      "coverage": 0.25,
+      "accepted_accuracy": 1.0,
+      "contradicted": 1,
+      "insufficient_evidence": 8,
+      "wrong_answer_rejection": null,
+      "correct_answer_false_rejection": 0.08333333333333333
+    }
+  },
+  "perturbation_counts": [
+    {
+      "mode": "image",
+      "missing_ocr_decision": "insufficient_evidence",
+      "conflicting_ocr_decision": "contradicted",
+      "count": 1
+    },
+    {
+      "mode": "image",
+      "missing_ocr_decision": "insufficient_evidence",
+      "conflicting_ocr_decision": "insufficient_evidence",
+      "count": 3
+    },
+    {
+      "mode": "image",
+      "missing_ocr_decision": "insufficient_evidence",
+      "conflicting_ocr_decision": "not_applicable",
+      "count": 8
+    },
+    {
+      "mode": "ocr",
+      "missing_ocr_decision": "insufficient_evidence",
+      "conflicting_ocr_decision": "contradicted",
+      "count": 1
+    },
+    {
+      "mode": "ocr",
+      "missing_ocr_decision": "insufficient_evidence",
+      "conflicting_ocr_decision": "insufficient_evidence",
+      "count": 3
+    },
+    {
+      "mode": "ocr",
+      "missing_ocr_decision": "insufficient_evidence",
+      "conflicting_ocr_decision": "not_applicable",
+      "count": 8
+    }
+  ]
+}
