@@ -1,0 +1,13 @@
+document_id,document_type,field,question,reference,ocr_prediction,ocr_latency_s,image_prediction,image_latency_s,ocr_em,ocr_amount_match,ocr_similarity,image_em,image_amount_match,image_similarity
+invoice_000002,invoice,vat_total,Toplam KDV tutarı kaçtır?,"₺2.333,24","Toplam KDV tutarı 2.333,24 TL'dir.",7.23,"2.333,24 TL",4.08,0,1,0.37209302325581395,0,1,0.8
+invoice_000002,invoice,payable_amount,Ödenecek tutar kaçtır?,"₺13.999,40","13.999,40",0.73,"13.999,40 TL",1.91,0,1,0.9473684210526316,0,1,0.8181818181818181
+invoice_000005,invoice,vat_total,Toplam KDV tutarı kaçtır?,"₺5.028,66","5.028,66 TL",0.75,"5.028,66 TL",1.86,0,1,0.8,0,1,0.8
+invoice_000005,invoice,payable_amount,Ödenecek tutar kaçtır?,"₺30.171,96","30.171,96 TL",0.81,"30.171,96 TL",1.94,0,1,0.8181818181818181,0,1,0.8181818181818181
+offer_000008,offer,subtotal,Ara toplam kaç TL’dir?,"₺15.347.143,41","15.347.143,41 TL",1.25,"15.347.143,41 TL",2.2,0,1,0.8666666666666667,0,1,0.8666666666666667
+offer_000008,offer,total_discount,Toplam iskonto kaç TL’dir?,"₺2.710.503,59","Toplam iskonto 2.710.503,59 TL'dir.",1.64,"2710.503,59 TL",2.05,0,1,0.5,0,1,0.814814814814815
+offer_000014,offer,subtotal,Ara toplam kaç TL’dir?,"₺1.483.485,08","1.483.485,08 TL",1.12,"1483.485,08 TL",2.06,0,1,0.8571428571428572,0,1,0.814814814814815
+offer_000014,offer,total_discount,Toplam iskonto kaç TL’dir?,"₺292.487,46","Toplam iskonto 292.487,46 TL'dir.",1.53,"292.487,46 TL",2.01,0,1,0.4545454545454546,0,1,0.8333333333333335
+contract_000001,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,"₺1.503.900,14","1.503.900,14 TL",1.11,"1.503.900,14 TL",2.11,0,1,0.8571428571428572,0,1,0.8571428571428572
+contract_000001,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,"₺75.195,01","575.195,01 TL",0.98,"75.195,01 TL",1.94,0,0,0.782608695652174,0,1,0.8181818181818181
+contract_000010,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,"₺424.291,56","4424.291,56 TL",0.99,"424.291,56 TL",2.0,0,0,0.8,0,1,0.8333333333333335
+contract_000010,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,"₺12.728,75","512.728,75 TL",0.9,"12.728,75 TL",1.96,0,0,0.782608695652174,0,1,0.8181818181818181
