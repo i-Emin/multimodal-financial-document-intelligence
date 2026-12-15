@@ -15,26 +15,33 @@ def exact_match(reference, prediction):
     return int(normalize_answer(reference) == normalize_answer(prediction))
 
 def numeric_value(text):
-    """Parse a Turkish-formatted monetary number; return None if ambiguous."""
-    s = str(text or "").strip()
-    s = re.sub(r"(?:₺|\bTL\b|\bTRY\b|\s)", "", s, flags=re.I)
-    s = re.sub(r"[^0-9,.-]", "", s)
-    if not s or not re.search(r"\d", s): return None
-    if "," in s and "." in s:
-        if s.rfind(",") > s.rfind("."):
-            s = s.replace(".", "").replace(",", ".")
+    """Parse one Turkish-formatted amount; reject missing or multiple numbers."""
+    from decimal import Decimal, InvalidOperation
+    s = unicodedata.normalize("NFKC", str(text or ""))
+    tokens = re.findall(r"(?<!\d)[+-]?\d[\d.,]*", s)
+    if len(tokens) != 1:
+        return None
+    token = tokens[0].rstrip(".,")
+    if "," in token:
+        whole, decimal = token.rsplit(",", 1)
+        if not decimal.isdigit() or len(decimal) > 2:
+            return None
+        token = whole.replace(".", "") + "." + decimal
+    elif "." in token:
+        parts = token.split(".")
+        if len(parts) > 1 and all(len(part) == 3 for part in parts[1:]):
+            token = "".join(parts)
         else:
-            s = s.replace(",", "")
-    elif "," in s:
-        s = s.replace(",", ".")
-    elif s.count(".") > 1:
-        s = s.replace(".", "")
-    try: return float(s)
-    except ValueError: return None
+            return None
+    try:
+        return Decimal(token)
+    except InvalidOperation:
+        return None
 
 def value_match(reference, prediction, abs_tol=0.01):
     """Numeric comparison where both sides are parseable, else exact match."""
     r, p = numeric_value(reference), numeric_value(prediction)
     if r is not None and p is not None:
-        return int(abs(r - p) <= abs_tol)
+        from decimal import Decimal
+        return int(abs(r - p) <= Decimal(str(abs_tol)))
     return exact_match(reference, prediction)
