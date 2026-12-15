@@ -1,0 +1,25 @@
+{
+  "split": "validation",
+  "n_examples": 12,
+  "n_documents": 6,
+  "seed": 42,
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "quantization": "nf4 4-bit",
+  "max_new_tokens": 48,
+  "per_type_docs": 2,
+  "qa_per_document": 2,
+  "metrics": {
+    "ocr": {
+      "normalized_exact_match": 0.0,
+      "amount_accuracy": 0.75,
+      "mean_similarity": 0.736529874107704,
+      "mean_latency_s": 1.5866666666666667
+    },
+    "image": {
+      "normalized_exact_match": 0.0,
+      "amount_accuracy": 1.0,
+      "mean_similarity": 0.8244027577360912,
+      "mean_latency_s": 2.1766666666666667
+    }
+  }
+}
