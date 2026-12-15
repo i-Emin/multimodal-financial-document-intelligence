@@ -1,6 +1,6 @@
 # Expanded validation and robustness protocol
 
-**Status:** Colab notebook prepared, not executed. No results are claimed here.
+**Status:** Colab GPU run completed. See [observed results](expanded_validation_results.md) and committed files under `results/expanded_validation/`.
 
 Run [notebook 05](../notebooks/05_expanded_validation_robustness.ipynb) on a T4 GPU. It uses the validation split only, starting at document offset 4 for each of invoice, offer, and contract. The first four documents of each type were used in the initial and fresh-document development runs and are excluded. Five further documents per type, two monetary questions per document, yield 15 documents and 30 questions. Both OCR-text and image-question arms use the same Qwen2.5-VL-3B-Instruct checkpoint and prompts.
 
