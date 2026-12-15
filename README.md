@@ -40,7 +40,7 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [x] Run the evidence verification smoke test and save decisions; the first verifier did not improve reliability.
 - [x] Diagnose OCR failures and freeze a more conservative multi-layout verifier on six development documents.
 - [x] Run the frozen verifier on six new validation documents and save predictions and decisions.
-- [ ] Expand validation, ablation and degraded-input tests before final evaluation.
+- [ ] Run the prepared expanded validation notebook for ablation, degraded-input and resource measurements before final evaluation.
 - [ ] Report, demonstration and final reproducibility check.
 
 ## Current notebook status (15 December 2026)
@@ -50,3 +50,4 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [Evidence verification notebook](notebooks/02_evidence_verification.ipynb), [protocol](docs/verification_protocol.md), and [verifier tests](tests/test_verification.py): run on Colab CPU; observed decisions in `results/verification_smoke/`. First verifier failed to catch the OCR errors.
 - [OCR failure diagnostic notebook](notebooks/03_ocr_failure_diagnostics.ipynb): run on CPU; summary in [failure analysis](docs/ocr_failure_analysis.md).
 - [Fresh-document validation notebook](notebooks/04_fresh_validation_multilayout.ipynb): executed on GPU; see [fresh-document results](docs/verification_v2_results.md) and `results/verification_v2_fresh/`.
+- [Expanded validation notebook](notebooks/05_expanded_validation_robustness.ipynb) and [protocol](docs/expanded_validation_protocol.md): prepared; Colab run pending.
