@@ -1,0 +1,12 @@
+{
+  "split": "validation",
+  "documents": 6,
+  "questions": 12,
+  "psm_modes": [
+    3,
+    6,
+    11
+  ],
+  "tesseract_version": "5.3.4",
+  "status": "diagnostic_only_no_model_run"
+}
