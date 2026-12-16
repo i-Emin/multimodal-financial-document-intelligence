@@ -1,0 +1,7 @@
+document_id,document_type,condition,reference,prediction,amount_correct,latency_s
+invoice_000017,invoice,blur_radius_3,"₺8.410,13","8.410,13 TL",1,2.0985529399999905
+invoice_000017,invoice,blank_page,"₺8.410,13",Bulunamadı,0,1.8012182530000018
+offer_000019,offer,blur_radius_3,"₺14.041.733,18","614.041.733,18 TL",0,2.3835267460000296
+offer_000019,offer,blank_page,"₺14.041.733,18",Bulunamadı,0,1.7916067779999594
+contract_000002,contract,blur_radius_3,"₺889.097,49","689.097,49 TL",0,2.3007811050000555
+contract_000002,contract,blank_page,"₺889.097,49",Bulunamadı,0,1.7787089500000093
