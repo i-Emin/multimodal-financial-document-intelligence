@@ -26,6 +26,12 @@ Note: The project must demonstrate that each modality contributes beyond a singl
 
 A 12-question validation smoke test has been run on Colab GPU. See [baseline protocol and observed results](docs/baseline_protocol.md). These results are preliminary; no training or held-out test evaluation is claimed.
 
+## Final report and demonstration
+
+- [Report source](reports/practical_report.md); build the PDF with `python -m pip install -r requirements-report.txt` and `python scripts/build_report.py`. Output: `output/pdf/Ipek_YZM5110_Practical.pdf`.
+- [Demo instructions](docs/demo_instructions.md); replay saved results with `python scripts/demo_saved_results.py` or build an annotated GIF with `python scripts/build_demo_gif.py`.
+- [Held-out test analysis](docs/final_test_results.md): the multi-layout verifier did not outperform simple prediction consensus and made false contradiction decisions.
+
 ## Reproducibility
 The final repository will include notebooks, package versions, fixed seeds, data-access instructions, test scripts, configuration, anonymized results, and an executable demo.
 
@@ -44,7 +50,8 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [x] Draft a bounded novelty statement and closest-work comparison.
 - [x] Implement a simple prediction-consensus control and freeze the final test protocol.
 - [x] Execute the frozen held-out test once and save all outputs.
-- [ ] Complete the academic PDF report and demo, including the negative result.
+- [x] Draft the academic PDF report and saved-results demo, including the negative result.
+- [ ] Review final submission metadata, confirm the author surname and upload the PDF and demo fallback.
 - [ ] Report, demonstration and final reproducibility check.
 
 ## Current notebook status (15 December 2026)
