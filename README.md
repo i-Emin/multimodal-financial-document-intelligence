@@ -41,7 +41,8 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [x] Diagnose OCR failures and freeze a more conservative multi-layout verifier on six development documents.
 - [x] Run the frozen verifier on six new validation documents and save predictions and decisions.
 - [x] Run expanded validation, ablation, degraded-input and resource measurements; see `docs/expanded_validation_results.md`.
-- [ ] Establish novelty against closest work and finalize controls before using the test split.
+- [x] Draft a bounded novelty statement and closest-work comparison.
+- [ ] Finalize simple controls and evaluation protocol before using the test split.
 - [ ] Report, demonstration and final reproducibility check.
 
 ## Current notebook status (15 December 2026)
@@ -52,3 +53,4 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [OCR failure diagnostic notebook](notebooks/03_ocr_failure_diagnostics.ipynb): run on CPU; summary in [failure analysis](docs/ocr_failure_analysis.md).
 - [Fresh-document validation notebook](notebooks/04_fresh_validation_multilayout.ipynb): executed on GPU; see [fresh-document results](docs/verification_v2_results.md) and `results/verification_v2_fresh/`.
 - [Expanded validation notebook](notebooks/05_expanded_validation_robustness.ipynb) and [protocol](docs/expanded_validation_protocol.md): executed on Colab GPU; see [observed results](docs/expanded_validation_results.md).
+- [Related work and novelty statement](docs/novelty_and_related_work.md): drafted with explicit limitations and the experiment needed to test the claim.
