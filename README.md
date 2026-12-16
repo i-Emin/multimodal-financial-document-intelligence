@@ -43,7 +43,8 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [x] Run expanded validation, ablation, degraded-input and resource measurements; see `docs/expanded_validation_results.md`.
 - [x] Draft a bounded novelty statement and closest-work comparison.
 - [x] Implement a simple prediction-consensus control and freeze the final test protocol.
-- [ ] Execute the held-out test once, then complete the PDF report and demo.
+- [x] Execute the frozen held-out test once and save all outputs.
+- [ ] Complete the academic PDF report and demo, including the negative result.
 - [ ] Report, demonstration and final reproducibility check.
 
 ## Current notebook status (15 December 2026)
@@ -55,4 +56,4 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [Fresh-document validation notebook](notebooks/04_fresh_validation_multilayout.ipynb): executed on GPU; see [fresh-document results](docs/verification_v2_results.md) and `results/verification_v2_fresh/`.
 - [Expanded validation notebook](notebooks/05_expanded_validation_robustness.ipynb) and [protocol](docs/expanded_validation_protocol.md): executed on Colab GPU; see [observed results](docs/expanded_validation_results.md).
 - [Related work and novelty statement](docs/novelty_and_related_work.md): drafted with explicit limitations and the experiment needed to test the claim.
-- [Frozen final test notebook](notebooks/06_frozen_final_test.ipynb) and [protocol](docs/final_test_protocol.md): prepared, not executed. The [consensus control](src/consensus.py) and its [validation results](results/expanded_validation/consensus_summary.json) are committed.
+- [Frozen final test notebook](notebooks/06_frozen_final_test.ipynb) and [protocol](docs/final_test_protocol.md): executed once; see [final test results](docs/final_test_results.md). The [consensus control](src/consensus.py) outperformed the multi-layout rule in this selected test sample.
