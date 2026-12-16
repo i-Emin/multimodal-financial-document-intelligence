@@ -1,6 +1,6 @@
 # Closest work and contribution statement
 
-**Draft date:** 16 December 2026. This is a scoped academic contribution statement, not a claim of first use or state-of-the-art performance. The held-out test split has not been opened.
+**Draft date:** 16 December 2026. This is a scoped academic contribution statement, not a claim of first use or state-of-the-art performance. The held-out test has now been run once; see [final results](final_test_results.md).
 
 ## Intended use and problem
 
@@ -30,7 +30,7 @@ The [TR-DocVQA-Synth dataset card](https://huggingface.co/datasets/Ethosoft/TR-D
 
 The [expanded validation run](expanded_validation_results.md) used 15 documents and 30 selected monetary questions. The multi-layout rule approved 14/30 OCR answers and 20/30 image answers, all correct **in this sample**, but falsely contradicted one correct image answer. It also required about 14.7 seconds of three-pass OCR per document. These results support a study of the **selective reliability and cost trade-off**; they do not establish reliable financial verification, a general performance gain, or novelty of abstention itself.
 
-The proposed report claim should remain conditional: *A question-conditioned multi-layout OCR check can identify some monetary answer errors in synthetic Turkish business documents, but its evidence is correlated, its coverage is limited, and it can falsely contradict correct visual answers.* The final test and closer control comparisons may narrow or reject this claim.
+The final test rejects a strong reliability or improvement claim for the multi-layout rule. It approved four wrong OCR answers and falsely contradicted five correct image answers. Simple prediction consensus had higher approval coverage with no observed approved error on this selected sample. The contribution to report is the controlled comparison and negative analysis of correlated OCR evidence, not a superior verification algorithm.
 
 ## Required control and finalization
 
