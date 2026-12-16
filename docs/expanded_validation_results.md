@@ -26,6 +26,17 @@ Removing multi-layout corroboration and using the original single-layout checker
 
 The multi-layout rule had better selective behavior on these records: it did not support the two wrong OCR answers supported by the single-layout rule, and reduced false contradictions of correct image answers from three to one. This is an observed comparison on the same 15 documents, not a population estimate.
 
+## Simple prediction-consensus control
+
+A separate [consensus control](../src/consensus.py) approves an answer only when the OCR-text and image-question predictions contain the same parsed amount. It uses no reference answer or OCR evidence; disagreements and unparseable answers abstain. [Decision rows](../results/expanded_validation/consensus_decisions.csv) and [summary](../results/expanded_validation/consensus_summary.json) were computed from the exact same 30 paired predictions with the [evaluation script](../scripts/evaluate_consensus.py).
+
+| Arm | Consensus supported / coverage | Accuracy among supported | Multi-layout supported / coverage |
+| --- | ---: | ---: | ---: |
+| OCR text + question | 17/30 (56.7%) | 17/17 (100%) | 14/30 (46.7%) |
+| Image + question | 17/30 (56.7%) | 17/17 (100%) | 20/30 (66.7%) |
+
+On this sample, the multi-layout verifier **does not beat the simple control in the OCR arm**. In the image arm it approves three additional correct answers, but falsely contradicts one correct answer; the consensus control only abstains and has no contradiction label. Agreement itself is not independent proof, because the two predictions can share document or model errors. The control was added after inspecting validation results, so this is a retrospective comparison and must be fixed before the held-out test.
+
 ## Degraded and conflicting input
 
 - Blur radius 3: one of three image answers remained correct. The invoice and offer predictions gained extra leading digits.
@@ -41,4 +52,4 @@ Mean model inference time per answer: 1.49 s OCR arm and 2.35 s image arm. Total
 
 The multi-layout rule shows a useful **coverage versus error-filtering trade-off** on this validation sample, but retains a false contradiction and abstains on many correct answers. The original intended claim that it reliably verifies financial answers is **not supported**. Keep the 15-document sample out of further rule tuning if its result is to remain an independent validation result.
 
-Before final submission: write the closest-work comparison and precise novelty statement; compare against simple confidence/consensus abstention controls; expand document-level evaluation beyond selected monetary questions; measure end-to-end latency and CPU RAM; run realistic missing/blur/conflict cases; then open the untouched test split once the method is fixed. The academic report should state both successes and failures.
+Before final submission: complete the closest-work comparison and keep the now-implemented consensus control fixed; expand document-level evaluation beyond selected monetary questions; measure end-to-end latency and CPU RAM; run realistic missing/blur/conflict cases; then open the untouched test split once the method is fixed. The academic report should state both successes and failures.
