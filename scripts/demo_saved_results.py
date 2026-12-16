@@ -4,7 +4,11 @@ This is a saved-results demonstration; no GPU, model download or network is need
 Run: python scripts/demo_saved_results.py
 """
 import csv
+import sys
 from pathlib import Path
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results" / "final_test"
