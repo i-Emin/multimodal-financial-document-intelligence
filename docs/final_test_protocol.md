@@ -1,6 +1,6 @@
 # Frozen final test protocol
 
-**Prepared 16 December 2026. Not executed.** The [test notebook](../notebooks/06_frozen_final_test.ipynb) is the single planned held-out evaluation. Keep the method and metrics fixed after the first run.
+**Prepared and executed 16 December 2026.** See [final results](final_test_results.md). The [test notebook](../notebooks/06_frozen_final_test.ipynb) is the single planned held-out evaluation. Keep the method and metrics fixed after the first run.
 
 ## Frozen choices
 
@@ -11,7 +11,7 @@
 - Controls: always-accept raw baseline; `src/verification.py` single-layout rule; `src/consensus.py` agreement between OCR and image predictions.
 - Outputs: per-arm raw amount accuracy; approval coverage; accuracy among approved answers; wrong-answer contradiction and abstention counts; false contradiction of correct answers; per-type cases; blurred and blank image examples; missing sparse-layout OCR and synthetic conflicting OCR; model, OCR and verifier time; allocated GPU memory. Store package versions, model revision, repository commit, and all prediction rows.
 
-The notebook uses the test split only when executed. The repository currently contains no test predictions or test statistics.
+The notebook was executed once. Test predictions and statistics are committed under `results/final_test/`.
 
 ## Decision rule after the run
 
