@@ -1,0 +1,76 @@
+document_id,document_type,field,question,answer,evidence_block,baseline_prediction,baseline_correct,baseline_latency_s,focused_prediction,focused_correct,focused_latency_s,hybrid_prediction,hybrid_path,hybrid_correct
+invoice_000095,invoice,vat_total,Toplam KDV tutarı kaçtır?,"₺2.293,59","PSM 3: Toplam KDV »2.293,59
+PSM 6: Toplam KDV »2.293,59
+PSM 11: »2.293,59","Toplam KDV tutarı 2.293,59 TL'dir.",1,5.997785689000011,"Toplam KDV tutarı 2.293,59'dur.",1,1.4230176130000132,"2.293,59",agreed_ocr_candidate,1
+invoice_000095,invoice,payable_amount,Ödenecek tutar kaçtır?,"₺13.761,52","PSM 3: Genel Toplam »13.761,52
+PSM 6: Genel Toplam »13.761,52
+PSM 11: v13.761,52","13.761,52",1,0.8307058329999677,"13.761,52",1,0.8147318160000054,"13.761,52",agreed_ocr_candidate,1
+invoice_000104,invoice,vat_total,Toplam KDV tutarı kaçtır?,"₺7.686,08","PSM 3: Toplam KDV b7.686,08
+PSM 6: Toplam KDV b7.686,08
+PSM 11: b7.686,08","Toplam KDV tutarı 7.686,08 TL'dir.",1,1.378488104999974,"Toplam KDV tutarı 7.686,08'dir.",1,1.3592403029999787,"7.686,08",agreed_ocr_candidate,1
+invoice_000104,invoice,payable_amount,Ödenecek tutar kaçtır?,"₺46.116,52","PSM 3: Genel Toplam b46.116,52
+PSM 6: Genel Toplam b46.116,52
+PSM 11: v46.116,52","46.116,52 TL",1,0.8418752750000067,"46.116,52",1,0.8192926579999948,"46.116,52",agreed_ocr_candidate,1
+invoice_000121,invoice,vat_total,Toplam KDV tutarı kaçtır?,"₺3.641,13","PSM 3: Toplam KDV »3.641,13
+PSM 6: Toplam KDV »3.641,13
+PSM 11: 3.641,13","Toplam KDV tutarı 3.641,13 TL'dir.",1,1.3555088730000193,"Toplam KDV tutarı 3.641,13'dir.",1,1.3433530590000373,"3.641,13",agreed_ocr_candidate,1
+invoice_000121,invoice,payable_amount,Ödenecek tutar kaçtır?,"₺21.846,82","PSM 3: Genel Toplam »21.846,82
+PSM 6: Genel Toplam »21.846,82
+PSM 11: v21.846,82","21.846,82",1,0.7704465009999808,"21.846,82",1,0.8144318139999882,"21.846,82",agreed_ocr_candidate,1
+invoice_000144,invoice,vat_total,Toplam KDV tutarı kaçtır?,"₺15.614,68","PSM 3: Toplam KDV b15.614,68
+PSM 6: Toplam KDV b15.614,68","Toplam KDV tutarı 15.614,68 TL'dir.",1,1.5550763900000106,"Toplam KDV tutarı 15.614,68'dir.",1,1.5956860999999662,"Toplam KDV tutarı 15.614,68'dir.",single_candidate_focused,1
+invoice_000144,invoice,payable_amount,Ödenecek tutar kaçtır?,"₺112.473,69","PSM 3: Genel Toplam »112.473,69
+PSM 6: Genel Toplam »112.473,69
+PSM 11: »112.473,69","112.473,69",1,0.8604004140000256,"112.473,69",1,0.9240299090000121,"112.473,69",agreed_ocr_candidate,1
+invoice_000145,invoice,vat_total,Toplam KDV tutarı kaçtır?,"₺13.318,50","PSM 3: Toplam KDV »13.318,50
+PSM 6: Toplam KDV »13.318,50
+PSM 11: v13.318,50","13.318,50",1,0.7932873600000221,"13.318,50",1,0.8657738030000246,"13.318,50",agreed_ocr_candidate,1
+invoice_000145,invoice,payable_amount,Ödenecek tutar kaçtır?,"₺79.911,02","PSM 3: Genel Toplam v79.911,02
+PSM 6: Genel Toplam v79.911,02
+PSM 11: v79.911,02","79.911,02 TL",1,0.8868851940000013,"79.911,02",1,0.8709963409999659,"79.911,02",agreed_ocr_candidate,1
+offer_000151,offer,subtotal,Ara toplam kaç TL’dir?,"₺161.916,28","PSM 3: Ara Toplam 5161.916,28
+PSM 6: Ara Toplam 5161.916,28
+PSM 11: t161.916,28","5161.916,28 TL",0,1.0801038280000057,"5161.916,28 TL",0,1.1139644479999902,"5161.916,28 TL",baseline_fallback,0
+offer_000151,offer,total_discount,Toplam iskonto kaç TL’dir?,"₺4.324,82",Etiketli tutar adayı bulunamadı.,"4.324,82 TL",1,0.8883761150000282,"4.324,82 TL",1,0.9183864269999731,"4.324,82 TL",baseline_fallback,1
+offer_000161,offer,subtotal,Ara toplam kaç TL’dir?,"₺864.432,48","PSM 3: Ara Toplam t864.432,48
+PSM 6: Ara Toplam t864.432,48
+PSM 11: t864.432,48","864.432,48 TL",1,1.0119650089999936,"864.432,48 TL",1,1.0629907960000082,"864.432,48",agreed_ocr_candidate,1
+offer_000161,offer,total_discount,Toplam iskonto kaç TL’dir?,"₺58.816,99",Etiketli tutar adayı bulunamadı.,"Toplam iskonto 58.816,99 TL'dir.",1,1.4821335770000132,"Toplam iskonto 58.816,99 TL'dir.",1,1.515672192000011,"Toplam iskonto 58.816,99 TL'dir.",baseline_fallback,1
+offer_000170,offer,subtotal,Ara toplam kaç TL’dir?,"₺1.970.156,43","PSM 3: Toplam İskonto v69.997,73
+PSM 6: Ara Toplam v1.970.156,43","1.919.492,12 TL",0,1.1459014019999927,"1.970.156,43 TL",1,1.1853984009999863,"1.919.492,12 TL",baseline_fallback,0
+offer_000170,offer,total_discount,Toplam iskonto kaç TL’dir?,"₺69.997,73",Etiketli tutar adayı bulunamadı.,"Toplam iskonto 69.997,73 TL'dir.",1,1.5288695529999927,"69.997,73 TL",1,0.9949635899999976,"Toplam iskonto 69.997,73 TL'dir.",baseline_fallback,1
+offer_000172,offer,subtotal,Ara toplam kaç TL’dir?,"₺61.728,51","PSM 3: Ara Toplam t61.728,51
+PSM 6: Ara Toplam t61.728,51
+PSM 11: »61.728,51","61.728,51 TL",1,0.9174826689999804,"Ara toplam 61.728,51 TL'dir.",1,1.4740730550000194,"61.728,51",agreed_ocr_candidate,1
+offer_000172,offer,total_discount,Toplam iskonto kaç TL’dir?,"₺783,92",Etiketli tutar adayı bulunamadı.,"Toplam iskonto 783,92 TL'dir.",1,1.2820181249999791,"Toplam iskonto 783,92 TL'dir.",1,1.2871857950000276,"Toplam iskonto 783,92 TL'dir.",baseline_fallback,1
+offer_000182,offer,subtotal,Ara toplam kaç TL’dir?,"₺68.287,57","PSM 3: Ara Toplam t68.287,57
+PSM 6: Ara Toplam t68.287,57
+PSM 11: t68.287,57","68.287,57 TL",1,0.9158629440000254,"68.287,57 TL",1,0.9487241350000204,"68.287,57",agreed_ocr_candidate,1
+offer_000182,offer,total_discount,Toplam iskonto kaç TL’dir?,"₺5.370,06",Etiketli tutar adayı bulunamadı.,"Toplam iskonto 5.370,06 TL'dir.",1,1.362442346000023,"5.370,06 TL",1,0.8538668809999876,"Toplam iskonto 5.370,06 TL'dir.",baseline_fallback,1
+contract_000089,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,"₺1.374.992,07","PSM 3: Sözleşme Bedeli »1.374.992,07
+PSM 6: Sözleşme Bedeli »1.374.992,07
+PSM 11: »1.374.992,07","13.749,92 TL",0,0.9677295449999974,"1.374.992,07 TL",1,1.1867691720000266,"1.374.992,07",agreed_ocr_candidate,1
+contract_000089,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,"₺13.749,92","PSM 3: Cezai Şart Tutarı v13.749,92
+PSM 6: şart tutarı V13.749,92 olarak belirlenmiştir.
+PSM 11: v13.749,92","V13.749,92 TL",1,1.0381563480000295,"13.749,92 TL",1,1.0105936200000087,"13.749,92",agreed_ocr_candidate,1
+contract_000100,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,"₺782.826,38","PSM 3: Sözleşme Bedeli 5782.826,38
+PSM 6: Sözleşme Bedeli 5782.826,38
+PSM 11: v1782.826,38","5782.826,38 TL",0,1.1194887569999992,"5782.826,38 TL",0,1.1548597739999877,"5782.826,38 TL",baseline_fallback,0
+contract_000100,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,"₺15.656,53","PSM 3: Cezai Şart Tutarı 515.656,53
+PSM 6: Cezai Şart Tutarı 515.656,53
+PSM 11: t15.656,53","515.656,53 TL",0,1.0211204400000042,"515.656,53 TL",0,1.0608106949999865,"515.656,53 TL",baseline_fallback,0
+contract_000113,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,"₺563.428,22","PSM 3: Sözleşme Bedeli t563.428,22
+PSM 6: Sözleşme Bedeli t563.428,22
+PSM 11: t563.428,22","563.428,22 TL",1,0.9662248339999451,"563.428,22 TL",1,1.0112233420000507,"563.428,22",agreed_ocr_candidate,1
+contract_000113,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,"₺5.634,28","PSM 3: Cezai Şart Tutarı t5.634,28
+PSM 11: t5.634,28","5.634,28 TL",1,0.8548954299999991,Bulunamadı,0,0.7268704300000195,"5.634,28",agreed_ocr_candidate,1
+contract_000121,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,"₺562.664,21","PSM 3: Sözleşme Bedeli t562.664,21
+PSM 6: Sözleşme Bedeli t562.664,21
+PSM 11: »562.664,21",5.626.64 TL,0,0.9634538420000354,"562.664,21 TL",1,1.0940490329999761,"562.664,21",agreed_ocr_candidate,1
+contract_000121,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,"₺5.626,64","PSM 3: Cezai Şart Tutarı 5.626,64
+PSM 6: Cezai Şart Tutarı 5.626,64
+PSM 11: t5.626,64","5.626,64 TL",1,0.959273177,"5.626,64 TL",1,0.9464266660000362,"5.626,64",agreed_ocr_candidate,1
+contract_000122,contract,contract_amount,Sözleşme bedeli kaç TL’dir?,"₺1.064.459,23","PSM 6: Sözleşme Bedeli 51.064.459,23
+PSM 11: v1.064.459,23","41.064.459,23 TL",0,1.2262164649999931,"51.064.459,23 TL",0,1.2277147249999985,"41.064.459,23 TL",baseline_fallback,0
+contract_000122,contract,penalty_amount,Cezai şart tutarı kaç TL’dir?,"₺53.222,96","PSM 6: Cezai Şart Tutarı t53.222,96
+PSM 11: t53.222,96","53.222,96 TL",1,0.9201333000000318,Bulunamadı,0,0.736739904999979,"53.222,96",agreed_ocr_candidate,1
