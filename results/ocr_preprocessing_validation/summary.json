@@ -1,0 +1,35 @@
+{
+  "split": "validation",
+  "status": "exploratory_post_final_test",
+  "document_offset": 19,
+  "documents": 15,
+  "questions": 30,
+  "correct": {
+    "original_baseline_correct": 21,
+    "original_focused_correct": 21,
+    "original_hybrid_correct": 24,
+    "enhanced_baseline_correct": 19,
+    "enhanced_focused_correct": 19,
+    "enhanced_hybrid_correct": 24
+  },
+  "hybrid_paths": {
+    "original": {
+      "agreed_ocr_candidate": 20,
+      "baseline_fallback": 10
+    },
+    "enhanced": {
+      "agreed_ocr_candidate": 18,
+      "baseline_fallback": 8,
+      "single_candidate_focused": 4
+    }
+  },
+  "ocr_seconds": {
+    "original": 88.966979901,
+    "enhanced": 135.31485024499995
+  },
+  "transform": "grayscale_autocontrast_cutoff1_lanczos_2x",
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "seed": 42,
+  "repo_commit": "66463414c1fe3bbf38b5e123a2c49890eee10c73"
+}
