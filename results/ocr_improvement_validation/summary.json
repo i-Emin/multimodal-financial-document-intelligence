@@ -1,0 +1,13 @@
+{
+  "split": "validation",
+  "status": "exploratory_post_final_test",
+  "document_offset": 9,
+  "documents": 15,
+  "questions": 30,
+  "baseline_correct": 20,
+  "focused_correct": 23,
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "seed": 42,
+  "repo_commit": "cf73934a9390fa2174d14184ce404e35c45e2fbd"
+}
