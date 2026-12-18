@@ -43,6 +43,11 @@ def to_html(markdown):
                 )
                 result.append(f"<p class='tablerow'><strong>{label}</strong><br/>{details}</p>")
             continue
+        image_match = re.fullmatch(r"!\[([^\]]+)\]\(([^)]+)\)", line)
+        if image_match:
+            result.append(f'<figure><img src="{html.escape(image_match.group(2))}" width="480"/><figcaption>{inline(image_match.group(1))}</figcaption></figure>')
+            i += 1
+            continue
         if line.startswith("# "):
             result.append(f"<h1>{inline(line[2:])}</h1>")
             i += 1
@@ -72,6 +77,8 @@ h2 { font-size: 11.5pt; color: #193a54; margin-top: 10pt; margin-bottom: 4pt; }
 p { margin-top: 0; margin-bottom: 5pt; }
 p.bullet { margin-left: 13pt; }
 p.tablerow { margin-left: 7pt; padding: 3pt 6pt; border-left: 2pt solid #8aa7b8; font-size: 7.8pt; margin-bottom: 3pt; }
+figure { margin: 8pt 0 10pt 0; text-align: center; }
+figcaption { font-size: 7.5pt; color: #435867; margin-top: 3pt; }
 a { color: #165c84; }
 code { color: #174a68; font-family: monospace; }
 """
@@ -79,7 +86,10 @@ code { color: #174a68; font-family: monospace; }
 
 def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    story = pymupdf.Story(to_html(SOURCE.read_text(encoding="utf-8")), user_css=CSS)
+    from build_report_figures import architecture, final_test, exploratory
+    architecture(); final_test(); exploratory()
+    story = pymupdf.Story(to_html(SOURCE.read_text(encoding="utf-8")), user_css=CSS,
+                          archive=pymupdf.Archive(str(ROOT)))
     writer = pymupdf.DocumentWriter(str(OUTPUT))
     page_rect = pymupdf.paper_rect("a4")
     content_rect = pymupdf.Rect(48, 45, page_rect.width - 48, page_rect.height - 47)
@@ -98,3 +108,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
