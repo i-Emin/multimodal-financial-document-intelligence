@@ -31,6 +31,7 @@ A 12-question validation smoke test has been run on Colab GPU. See [baseline pro
 - [Report source](reports/practical_report.md); build the PDF with `python -m pip install -r requirements-report.txt` and `python scripts/build_report.py`. Output: `output/pdf/Ipek_YZM5110_Practical.pdf`.
 - [Demo instructions](docs/demo_instructions.md); replay saved results with `python scripts/demo_saved_results.py` or build an annotated GIF with `python scripts/build_demo_gif.py`.
 - [Held-out test analysis](docs/final_test_results.md): the multi-layout verifier did not outperform simple prediction consensus and made false contradiction decisions.
+- Post-test exploratory OCR studies: [focused input](docs/ocr_improvement_validation_results.md), [guarded hybrid](docs/ocr_hybrid_validation_results.md), and [image preprocessing](docs/ocr_preprocessing_validation_results.md). These use separate validation samples and do not replace the frozen 35/60 OCR test result.
 
 ## Reproducibility
 The final repository will include notebooks, package versions, fixed seeds, data-access instructions, test scripts, configuration, anonymized results, and an executable demo.
@@ -54,7 +55,7 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [ ] Review final submission metadata, confirm the author surname and upload the PDF and demo fallback.
 - [ ] Report, demonstration and final reproducibility check.
 
-## Current notebook status (15 December 2026)
+## Notebook status
 - [Dataset audit notebook](notebooks/00_dataset_audit.ipynb): direct validation of dataset access, recorded Colab outputs.
 - [Baseline comparison notebook](notebooks/01_colab_baseline_ocr_vs_image.ipynb): executed on Colab GPU for a small validation comparison using the same quantized Qwen2.5-VL-3B checkpoint. Corrected numeric scoring was rerun; validation smoke-test artifacts are committed.
 - [Baseline protocol](docs/baseline_protocol.md), [answer metrics](src/metrics.py), and [unit tests](tests/test_metrics.py).
@@ -64,3 +65,5 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [Expanded validation notebook](notebooks/05_expanded_validation_robustness.ipynb) and [protocol](docs/expanded_validation_protocol.md): executed on Colab GPU; see [observed results](docs/expanded_validation_results.md).
 - [Related work and novelty statement](docs/novelty_and_related_work.md): drafted with explicit limitations and the experiment needed to test the claim.
 - [Frozen final test notebook](notebooks/06_frozen_final_test.ipynb) and [protocol](docs/final_test_protocol.md): executed once; see [final test results](docs/final_test_results.md). The [consensus control](src/consensus.py) outperformed the multi-layout rule in this selected test sample.
+
+- [OCR improvement notebooks](notebooks/07_ocr_input_improvement_validation.ipynb), [hybrid validation](notebooks/08_ocr_hybrid_validation.ipynb), and [preprocessing validation](notebooks/09_ocr_preprocessing_validation.ipynb): executed on separate post-test validation slices; results linked above.
