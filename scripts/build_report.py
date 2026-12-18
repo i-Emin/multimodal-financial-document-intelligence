@@ -6,7 +6,7 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "reports" / "practical_report.md"
-OUTPUT = ROOT / "output" / "pdf" / "Ipek_YZM5110_Practical.pdf"
+OUTPUT = ROOT / "output" / "pdf" / "İPEK_YZM5110_Practical.pdf"
 
 
 def inline(text):
