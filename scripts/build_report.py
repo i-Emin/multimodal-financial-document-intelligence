@@ -66,12 +66,12 @@ def to_html(markdown):
 
 
 CSS = """
-body { font-family: sans-serif; font-size: 9pt; line-height: 1.32; color: #202832; }
+body { font-family: sans-serif; font-size: 8.6pt; line-height: 1.27; color: #202832; }
 h1 { font-size: 18pt; color: #193a54; margin-bottom: 12pt; }
-h2 { font-size: 12pt; color: #193a54; margin-top: 12pt; margin-bottom: 5pt; }
-p { margin-top: 0; margin-bottom: 6pt; }
+h2 { font-size: 11.5pt; color: #193a54; margin-top: 10pt; margin-bottom: 4pt; }
+p { margin-top: 0; margin-bottom: 5pt; }
 p.bullet { margin-left: 13pt; }
-p.tablerow { margin-left: 7pt; padding: 4pt 6pt; border-left: 2pt solid #8aa7b8; font-size: 8pt; margin-bottom: 4pt; }
+p.tablerow { margin-left: 7pt; padding: 3pt 6pt; border-left: 2pt solid #8aa7b8; font-size: 7.8pt; margin-bottom: 3pt; }
 a { color: #165c84; }
 code { color: #174a68; font-family: monospace; }
 """
