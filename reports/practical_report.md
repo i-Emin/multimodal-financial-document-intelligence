@@ -43,6 +43,8 @@ The synthetic documents avoid real private financial records, but their generate
 
 ## 4. System design
 
+![Figure 1. The image and question feed the frozen visual answer path; Tesseract supplies the parallel OCR answer and evidence decision paths.](figures/practical_report/architecture.svg)
+
 The pipeline is: document image and question -> frozen Qwen answer -> optional evidence check -> supported, contradicted, or insufficient evidence. The OCR-text arm instead feeds Turkish Tesseract text and the same question to Qwen. The monetary parser handles Turkish thousands separators and decimal commas and rejects ambiguous strings.
 
 The proposed checker identifies an expected field label from the question. For each Tesseract page segmentation mode (PSM 3, 6, 11), it takes the first nearby labeled amount. It approves or contradicts only when PSM 11 and at least one of PSM 3 or 6 agree and no extracted candidates conflict; otherwise it abstains. This rule was fixed before the held-out test. A single-layout checker and a prediction-agreement abstention control are compared on identical model outputs. The latter approves when OCR-text and image predictions parse to the same amount.
@@ -54,6 +56,8 @@ Development used validation documents only. The first 12-question smoke test exp
 The model was Qwen/Qwen2.5-VL-3B-Instruct with NF4 four-bit quantization, deterministic generation, and seed 42. The run recorded model revision 66285546d2b821cf421d4f5eb2576359d3770cd3 and repository commit 54dbde17673ee92b7ede840997a299ca04a50062. The test used PyTorch/Transformers on Colab GPU and Turkish Tesseract 5.3.4. Version details are in results/final_test/verification_v2_summary.json. Random repetition was not performed because inference was deterministic and the Colab budget was limited; this does not remove sampling uncertainty.
 
 ## 6. Held-out results
+
+![Figure 2. Raw answer accuracy and approved-answer composition on the same 60 held-out questions. Green is correct approved; red is wrong approved.](figures/practical_report/final_test.svg)
 
 | Method and arm | Raw correct | Approved | Correct among approved | False contradictions of correct answers |
 | --- | --- | --- | --- | --- |
@@ -78,7 +82,9 @@ Contract_000093 and contract_000099 illustrate the central failure: multiple OCR
 
 ## 8. Post-test exploratory OCR studies
 
-After inspecting the held-out test, three additional validation studies assessed possible OCR improvements on **separate** sets of 15 documents and 30 monetary questions each. These were exploratory and do not change the frozen 35/60 OCR test score. A question-focused OCR prompt improved its own paired sample from 20/30 to 23/30, with five wins and two losses. A guarded hybrid that directly formats a field amount only when PSM 11 and another layout agree scored 25/30 versus 23/30 for the original OCR prompt on a second sample, with two wins and no losses against that prompt. On a third sample, grayscale, autocontrast and 2x enlargement left hybrid accuracy unchanged at 24/30, while three-pass OCR time for 15 documents rose from 88.97 to 135.31 seconds. The samples differ, so their raw scores should not be read as a single improving trend. Correlated OCR errors persist; the global preprocessing transform was rejected. Full paired results and failure analysis are in docs/ocr_improvement_validation_results.md, docs/ocr_hybrid_validation_results.md, and docs/ocr_preprocessing_validation_results.md.
+![Figure 3. Paired OCR comparisons within three separate validation cohorts; bar heights across panels must not be compared as a progression.](figures/practical_report/exploratory_ocr.svg)
+
+After inspecting the held-out test, three additional validation studies assessed possible OCR improvements on **separate** sets of 15 documents and 30 monetary questions each. These were exploratory and do not change the frozen 35/60 OCR test score. A question-focused OCR prompt improved its own paired sample from 20/30 to 23/30, with five wins and two losses. A guarded hybrid that directly formats a field amount only when PSM 11 and another layout agree scored 25/30 versus 23/30 for the original OCR prompt on a second sample, with two wins and no losses against that prompt. On a third sample, grayscale, autocontrast and 2x enlargement left hybrid accuracy unchanged at 24/30, while three-pass OCR time for 15 documents rose from 88.97 to 135.31 seconds. The samples differ, so their raw scores should not be read as a single improving trend. Correlated OCR errors persist; the global preprocessing transform was rejected. Full paired outputs and analyses are linked in the repository README.
 
 ## 9. Limitations and conclusion
 
@@ -103,3 +109,5 @@ Use the public repository above. The final test procedure is frozen in notebooks
 [6] Cosentino et al., "An Auditable LLM-RAG Architecture for Financial Document Intelligence and Decision Support," Future Internet 2026. https://www.mdpi.com/1999-5903/18/6/284
 
 [7] Ethosoft, "TR-DocVQA-Synth" dataset card. https://huggingface.co/datasets/Ethosoft/TR-DocVQA-Synth
+
+
