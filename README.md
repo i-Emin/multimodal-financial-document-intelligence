@@ -28,7 +28,8 @@ A 12-question validation smoke test has been run on Colab GPU. See [baseline pro
 
 ## Final report and demonstration
 
-- [Report source](reports/practical_report.md); build the PDF with `python -m pip install -r requirements-report.txt` and `python scripts/build_report.py`. Output: `output/pdf/İPEK_YZM5110_Practical.pdf`.
+- [Report source](reports/practical_report.md); build the PDF and its three figures with `python -m pip install -r requirements-report.txt` and `python scripts/build_report.py`. Output: `output/pdf/İPEK_YZM5110_Practical.pdf`.
+- [Figure generator](scripts/build_report_figures.py) reads the saved result summaries and creates the architecture, held-out test, and exploratory OCR charts.
 - [Demo instructions](docs/demo_instructions.md); replay saved results with `python scripts/demo_saved_results.py` or build an annotated GIF with `python scripts/build_demo_gif.py`.
 - [Held-out test analysis](docs/final_test_results.md): the multi-layout verifier did not outperform simple prediction consensus and made false contradiction decisions.
 - Post-test exploratory OCR studies: [focused input](docs/ocr_improvement_validation_results.md), [guarded hybrid](docs/ocr_hybrid_validation_results.md), and [image preprocessing](docs/ocr_preprocessing_validation_results.md). These use separate validation samples and do not replace the frozen 35/60 OCR test result.
