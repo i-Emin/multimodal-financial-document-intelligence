@@ -28,7 +28,7 @@ A 12-question validation smoke test has been run on Colab GPU. See [baseline pro
 
 ## Final report and demonstration
 
-- [Report source](reports/practical_report.md); build the PDF with `python -m pip install -r requirements-report.txt` and `python scripts/build_report.py`. Output: `output/pdf/Ipek_YZM5110_Practical.pdf`.
+- [Report source](reports/practical_report.md); build the PDF with `python -m pip install -r requirements-report.txt` and `python scripts/build_report.py`. Output: `output/pdf/İPEK_YZM5110_Practical.pdf`.
 - [Demo instructions](docs/demo_instructions.md); replay saved results with `python scripts/demo_saved_results.py` or build an annotated GIF with `python scripts/build_demo_gif.py`.
 - [Held-out test analysis](docs/final_test_results.md): the multi-layout verifier did not outperform simple prediction consensus and made false contradiction decisions.
 - Post-test exploratory OCR studies: [focused input](docs/ocr_improvement_validation_results.md), [guarded hybrid](docs/ocr_hybrid_validation_results.md), and [image preprocessing](docs/ocr_preprocessing_validation_results.md). These use separate validation samples and do not replace the frozen 35/60 OCR test result.
@@ -36,7 +36,7 @@ A 12-question validation smoke test has been run on Colab GPU. See [baseline pro
 ## Reproducibility
 The final repository will include notebooks, package versions, fixed seeds, data-access instructions, test scripts, configuration, anonymized results, and an executable demo.
 
-**Submission:** 23 December 2026. Report: `Ipek_YZM5110_Practical.pdf`.
+**Submission:** 23 December 2026. Report: `İPEK_YZM5110_Practical.pdf`.
 
 Do not commit downloaded data, credentials, or user/company financial documents. Check dataset/model terms before use.
 
