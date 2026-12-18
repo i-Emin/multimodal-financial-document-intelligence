@@ -4,7 +4,7 @@
 
 **Author:** Ipek
 
-**Date:** 16 December 2026
+**Date:** 17 December 2026
 
 **Repository:** https://github.com/i-Emin/multimodal-financial-document-intelligence
 
