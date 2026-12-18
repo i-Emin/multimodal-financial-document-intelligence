@@ -2,7 +2,7 @@
 
 **YZM5110 Multimodal Learning - Practical Project**
 
-**Author:** Ipek
+**Author:** İPEK
 
 **Date:** 17 December 2026
 
