@@ -22,16 +22,23 @@ The measurable outcomes are strict Turkish amount accuracy within 0.01 TL, appro
 
 ## 2. Related work and scoped contribution
 
-| Alternative | Capability | Relation to this work |
-| --- | --- | --- |
-| DocVQA [1] | Document image question answering benchmark | Establishes the image-plus-question task; does not evaluate this Turkish monetary approval rule. |
-| Donut [2] | OCR-free document understanding | Motivates analysis of OCR error propagation. |
-| Qwen2.5-VL [3] | General vision-language document parsing | Frozen inference model here; using it is not the novel component. |
-| Reliable VQA [4] | Abstention and risk-coverage evaluation | Establishes that abstention itself is prior work. |
-| ReCoVERR [5] | Additional visual evidence to reduce abstention | A closer precedent for post-answer evidence search. |
-| Financial document RAG [6] | Evidence-linked and numerically checked financial answers | Shows that financial evidence verification is prior work. |
+| Alternative | What it can do | Gap for this setting | Difference in this project |
+| --- | --- | --- | --- |
+| DocVQA [1] | Benchmarks image-plus-question answers | Does not test Turkish commercial amount approval | Measures both answer accuracy and approval error on selected Turkish documents |
+| Donut [2] | Understands documents without OCR | Does not evaluate an OCR-based post-answer check | Measures where OCR errors propagate into the check |
+| Qwen2.5-VL [3] | Parses documents with a pretrained visual model | A model alone does not verify a monetary answer | Uses one frozen checkpoint for image and OCR-text comparisons |
+| Reliable VQA [4] | Studies abstention and risk versus coverage | Does not test question-conditioned OCR amounts here | Measures coverage, wrong approvals, and false contradictions |
+| ReCoVERR [5] | Seeks more visual evidence before abstention | Different VQA setting and evidence-search method | Tests a small, explicit field-matching rule and its limits |
+| Financial document RAG [6] | Links financial answers to retrieved evidence | Different retrieval setting | Tests image, question, and OCR evidence on one-page synthetic documents |
 
 The specific experimental contribution is a transparent, question-conditioned multi-layout OCR corroboration rule and a controlled measurement of its failure under correlated Turkish monetary OCR errors. The project does not claim that OCR corroboration or selective prediction is globally new. The final test challenges the proposed benefit, so the contribution is primarily an empirical negative finding and reproducible failure analysis.
+
+**Four-part novelty statement**
+
+- **1. Unresolved problem:** A plausible monetary answer can contain a shared OCR digit error, and an OCR-based check may endorse it or challenge a correct image answer. The closest alternatives do not establish this error and approval trade-off for the selected Turkish document task.
+- **2. Specific development:** We implemented a question-conditioned rule that extracts labeled amounts from three Tesseract layouts, returns supported/contradicted/insufficient evidence, and exposes the matched text. It is a transparent system component, not a new foundation model.
+- **3. Why multimodal:** The page image can preserve digits and layout lost in OCR text, while the Turkish question identifies the requested field. Comparing image-question and OCR-text-question paths with the same frozen model tests their contributions.
+- **4. Decisive experiment:** Freeze the rule on validation, then compare image and OCR raw answers, single- versus multi-layout checking, a simple prediction-consensus control, approval errors and coverage, degraded/missing/conflicting evidence, and resource cost on an untouched 60-question test.
 
 ## 3. Data, modalities, and access
 
@@ -82,9 +89,9 @@ Contract_000093 and contract_000099 illustrate the central failure: multiple OCR
 
 ## 8. Post-test exploratory OCR studies
 
-![Figure 3. Paired OCR comparisons within three separate validation cohorts; bar heights across panels must not be compared as a progression.](figures/practical_report/exploratory_ocr.svg)
-
 After inspecting the held-out test, three additional validation studies assessed possible OCR improvements on **separate** sets of 15 documents and 30 monetary questions each. These were exploratory and do not change the frozen 35/60 OCR test score. A question-focused OCR prompt improved its own paired sample from 20/30 to 23/30, with five wins and two losses. A guarded hybrid that directly formats a field amount only when PSM 11 and another layout agree scored 25/30 versus 23/30 for the original OCR prompt on a second sample, with two wins and no losses against that prompt. On a third sample, grayscale, autocontrast and 2x enlargement left hybrid accuracy unchanged at 24/30, while three-pass OCR time for 15 documents rose from 88.97 to 135.31 seconds. The samples differ, so their raw scores should not be read as a single improving trend. Correlated OCR errors persist; the global preprocessing transform was rejected. Full paired outputs and analyses are linked in the repository README.
+
+![Figure 3. Paired OCR comparisons within three separate validation cohorts; bar heights across panels must not be compared as a progression.](figures/practical_report/exploratory_ocr.svg)
 
 ## 9. Limitations and conclusion
 

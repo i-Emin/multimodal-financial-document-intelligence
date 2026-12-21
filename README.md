@@ -36,7 +36,7 @@ The frozen held-out test used 30 documents and 60 selected monetary questions. T
 - Post-test exploratory OCR studies: [focused input](docs/ocr_improvement_validation_results.md), [guarded hybrid](docs/ocr_hybrid_validation_results.md), and [image preprocessing](docs/ocr_preprocessing_validation_results.md). These use separate validation samples and do not replace the frozen 35/60 OCR test result.
 
 ## Reproducibility
-The repository includes executed Colab notebooks, version and seed metadata, data-access instructions, test scripts, saved predictions, and an offline demo. Run `python -m unittest discover -s tests` for the 15 core tests. Build the report with `python scripts/build_report.py`; run the saved-results demo with `python scripts/demo_saved_results.py`. Full model inference requires a Colab GPU, network access to the public dataset and checkpoint, and the versions recorded in the test summary. The submitted source is pinned by tag `practical-2026-v2`.
+The repository includes executed Colab notebooks, version and seed metadata, data-access instructions, test scripts, saved predictions, and an offline demo. Run `python -m unittest discover -s tests` for the 15 core tests. Build the report with `python scripts/build_report.py`; run the saved-results demo with `python scripts/demo_saved_results.py`. Full model inference requires a Colab GPU, network access to the public dataset and checkpoint, and the versions recorded in the test summary. The submitted source is pinned by tag `practical-2026-v3`.
 
 **Submission:** 23 December 2026. Report: `İPEK_YZM5110_Practical.pdf`.
 

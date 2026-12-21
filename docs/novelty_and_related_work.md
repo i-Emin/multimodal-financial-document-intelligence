@@ -1,6 +1,6 @@
 # Closest work and contribution statement
 
-**Draft date:** 16 December 2026. This is a scoped academic contribution statement, not a claim of first use or state-of-the-art performance. The held-out test has now been run once; see [final results](final_test_results.md).
+**Updated after final test:** 17 December 2026. This is a scoped academic contribution statement, not a claim of first use or state-of-the-art performance. The held-out test was run once; see [final results](final_test_results.md).
 
 ## Intended use and problem
 
@@ -32,6 +32,6 @@ The [expanded validation run](expanded_validation_results.md) used 15 documents 
 
 The final test rejects a strong reliability or improvement claim for the multi-layout rule. It approved four wrong OCR answers and falsely contradicted five correct image answers. Simple prediction consensus had higher approval coverage with no observed approved error on this selected sample. The contribution to report is the controlled comparison and negative analysis of correlated OCR evidence, not a superior verification algorithm.
 
-## Required control and finalization
+## Final controls and limitations
 
-A simple [prediction-consensus control](../src/consensus.py) is now implemented and retrospectively evaluated on the same 30 validation questions. It approved 17/30 answers in each arm, all correct in this sample. The multi-layout rule approved fewer OCR answers (14/30), and three more image answers (20/30) while falsely contradicting one correct image answer. This weakens any claim of a general reliability gain. Freeze both controls and the final decision policy before opening the held-out test. Report per-document-type counts and failures, not only aggregate percentages. Record repository commit, model revision, dependencies, seeds, package versions, runtime, and the distinction between model latency and OCR latency. The final report should not describe the component as an independent evidence oracle.
+A simple [prediction-consensus control](../src/consensus.py) was evaluated alongside the multi-layout rule. On the expanded validation sample it approved 17/30 answers in each arm, all correct in that sample. On the held-out test it approved 35/60 answers in each arm, all correct in that selected sample, and outperformed the multi-layout rule on coverage and approved-answer errors. The final report records the repository commit, model revision, versions, seed, and separate model and OCR latency. The component is not an independent evidence oracle; shared OCR errors remain a documented failure.
