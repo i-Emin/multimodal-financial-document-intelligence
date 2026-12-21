@@ -8,7 +8,7 @@
 
 **Repository:** https://github.com/i-Emin/multimodal-financial-document-intelligence
 
-**Pinned test run code commit:** 54dbde17673ee92b7ede840997a299ca04a50062
+**Colab final-test run code commit:** 54dbde17673ee92b7ede840997a299ca04a50062
 
 ## Abstract
 
