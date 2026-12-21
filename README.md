@@ -8,7 +8,7 @@ Develop and evaluate an evidence-grounded financial document understanding proto
 **Research question:** Does combining document images with natural-language questions improve financial information retrieval, and can a verification layer reduce unsupported or inconsistent numeric answers?
 
 ## Dataset
-Candidate: [TR-DocVQA-Synth](https://huggingface.co/datasets/Ethosoft/TR-DocVQA-Synth). **First milestone: verify direct file access, image/annotation correspondence, labels, split boundaries, and licensing.** Do not assume the dataset supports all proposed tasks without inspecting actual records.
+[TR-DocVQA-Synth](https://huggingface.co/datasets/Ethosoft/TR-DocVQA-Synth) supplies synthetic Turkish invoice, offer and contract images with question-answer annotations. Direct file access, sample image/annotation correspondence, labels, split boundaries and licensing were audited in [the dataset audit](docs/dataset_audit.md). Results do not establish performance on real business documents.
 
 ## Modalities
 - Document image (visual / layout evidence)
@@ -16,7 +16,7 @@ Candidate: [TR-DocVQA-Synth](https://huggingface.co/datasets/Ethosoft/TR-DocVQA-
 
 Note: The project must demonstrate that each modality contributes beyond a single-modality baseline.
 
-## Planned evaluations
+## Evaluations
 1. OCR-text-only reference baseline.
 2. Image + question multimodal baseline.
 3. Proposed evidence-grounded verification method.
@@ -24,18 +24,19 @@ Note: The project must demonstrate that each modality contributes beyond a singl
 5. Missing / blurred / conflicting input tests.
 6. Accuracy, numeric consistency, latency and failure analysis.
 
-A 12-question validation smoke test has been run on Colab GPU. See [baseline protocol and observed results](docs/baseline_protocol.md). These results are preliminary; no training or held-out test evaluation is claimed.
+The frozen held-out test used 30 documents and 60 selected monetary questions. The image arm answered 58/60 and the OCR arm 35/60 correctly. The proposed verifier did not outperform a simpler consensus control. [Final test results](docs/final_test_results.md) and all prediction rows are committed. Later OCR experiments are exploratory validation studies, separate from the frozen test.
 
 ## Final report and demonstration
 
 - [Report source](reports/practical_report.md); build the PDF and its three figures with `python -m pip install -r requirements-report.txt` and `python scripts/build_report.py`. Output: `output/pdf/İPEK_YZM5110_Practical.pdf`.
 - [Figure generator](scripts/build_report_figures.py) reads the saved result summaries and creates the architecture, held-out test, and exploratory OCR charts.
 - [Demo instructions](docs/demo_instructions.md); replay saved results with `python scripts/demo_saved_results.py` or build an annotated GIF with `python scripts/build_demo_gif.py`.
+- [Demo video](output/demo/demo_replay.mp4) is a 13-second annotated replay of saved results, with a typical case, a verifier failure, and a missing-input case. It is a fallback for presenting the evaluation, not live model inference. Rebuild it with `python scripts/build_demo_video.py` after installing `requirements-demo-video.txt`.
 - [Held-out test analysis](docs/final_test_results.md): the multi-layout verifier did not outperform simple prediction consensus and made false contradiction decisions.
 - Post-test exploratory OCR studies: [focused input](docs/ocr_improvement_validation_results.md), [guarded hybrid](docs/ocr_hybrid_validation_results.md), and [image preprocessing](docs/ocr_preprocessing_validation_results.md). These use separate validation samples and do not replace the frozen 35/60 OCR test result.
 
 ## Reproducibility
-The final repository will include notebooks, package versions, fixed seeds, data-access instructions, test scripts, configuration, anonymized results, and an executable demo.
+The repository includes executed Colab notebooks, version and seed metadata, data-access instructions, test scripts, saved predictions, and an offline demo. Run `python -m unittest discover -s tests` for the 15 core tests. Build the report with `python scripts/build_report.py`; run the saved-results demo with `python scripts/demo_saved_results.py`. Full model inference requires a Colab GPU, network access to the public dataset and checkpoint, and the versions recorded in the test summary. The submitted source is pinned by tag `practical-2026`.
 
 **Submission:** 23 December 2026. Report: `İPEK_YZM5110_Practical.pdf`.
 
@@ -53,8 +54,8 @@ Do not commit downloaded data, credentials, or user/company financial documents.
 - [x] Implement a simple prediction-consensus control and freeze the final test protocol.
 - [x] Execute the frozen held-out test once and save all outputs.
 - [x] Draft the academic PDF report and saved-results demo, including the negative result.
-- [ ] Review final submission metadata, confirm the author surname and upload the PDF and demo fallback.
-- [ ] Report, demonstration and final reproducibility check.
+- [x] Build and visually inspect the report, generate the demo fallback, and run final local reproducibility checks.
+- [ ] Upload the PDF and demo fallback to the course submission system.
 
 ## Notebook status
 - [Dataset audit notebook](notebooks/00_dataset_audit.ipynb): direct validation of dataset access, recorded Colab outputs.

@@ -11,11 +11,20 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures" / "practical_report"
 OUT.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
+                     "svg.hashsalt": "yzm5110-practical",
                      "axes.spines.top": False, "axes.spines.right": False})
 
 
 def read(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def save_svg(fig, name):
+    path = OUT / name
+    fig.savefig(path, bbox_inches="tight", metadata={"Date": None})
+    content = path.read_text(encoding="utf-8")
+    normalized = "\n".join(line.rstrip() for line in content.splitlines()) + "\n"
+    path.write_bytes(normalized.encode("utf-8"))
 
 
 def architecture():
@@ -45,7 +54,7 @@ def architecture():
             color="#435866", fontsize=8)
     fig.tight_layout(pad=0.3)
     fig.savefig(OUT / "architecture.png", dpi=200, bbox_inches="tight")
-    fig.savefig(OUT / "architecture.svg", bbox_inches="tight")
+    save_svg(fig, "architecture.svg")
     plt.close(fig)
 
 
@@ -86,7 +95,7 @@ def final_test():
         axes[1].text(i, g+b+0.7, str(g+b), ha="center", fontsize=8)
     fig.tight_layout(w_pad=2.0)
     fig.savefig(OUT / "final_test.png", dpi=200, bbox_inches="tight")
-    fig.savefig(OUT / "final_test.svg", bbox_inches="tight")
+    save_svg(fig, "final_test.svg")
     plt.close(fig)
 
 
@@ -120,7 +129,7 @@ def exploratory():
              ha="center", fontsize=8, color="#4b5c67")
     fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=1.5)
     fig.savefig(OUT / "exploratory_ocr.png", dpi=200, bbox_inches="tight")
-    fig.savefig(OUT / "exploratory_ocr.svg", bbox_inches="tight")
+    save_svg(fig, "exploratory_ocr.svg")
     plt.close(fig)
 
 
