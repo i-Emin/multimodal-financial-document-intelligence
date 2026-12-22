@@ -1,0 +1,11 @@
+document_id,field,arm,reference,prediction,evidence_psm11,error,evidence_is_reference_plus_leading_digit
+contract_000063,contract_amount,ocr,"₺1.934.938,16","1934938,16 TL","Madde 3 - Sözleşme BedeliSözleşme bedeli 51.934.938,16 olup ödeme koşulları bu sözleşmede belirtilen",contradicted correct answer,1
+contract_000063,contract_amount,image,"₺1.934.938,16","1.934.938,16 TL","Madde 3 - Sözleşme BedeliSözleşme bedeli 51.934.938,16 olup ödeme koşulları bu sözleşmede belirtilen",contradicted correct answer,1
+contract_000093,contract_amount,ocr,"₺1.400.700,47","41.400.700,47 TL","Madde 3 - Sözleşme BedeliSözleşme bedeli 41.400.700,47 olup ödeme koşulları bu sözleşmede belirtilen",approved wrong answer,1
+contract_000093,contract_amount,image,"₺1.400.700,47","1.400.700,47 TL","Madde 3 - Sözleşme BedeliSözleşme bedeli 41.400.700,47 olup ödeme koşulları bu sözleşmede belirtilen",contradicted correct answer,1
+contract_000093,penalty_amount,ocr,"₺28.014,01","528.014,01 TL","Cezai şart tutarı 528.014,01 olarak belirlenmiştir.",approved wrong answer,1
+contract_000093,penalty_amount,image,"₺28.014,01","28.014,01 TL","Cezai şart tutarı 528.014,01 olarak belirlenmiştir.",contradicted correct answer,1
+contract_000099,contract_amount,ocr,"₺111.486,67","5111.486,67 TL","Madde 3 - Sözleşme BedeliSözleşme bedeli 5111.486,67 olup ödeme koşulları bu sözleşmede belirtilen",approved wrong answer,1
+contract_000099,contract_amount,image,"₺111.486,67","111.486,67 TL","Madde 3 - Sözleşme BedeliSözleşme bedeli 5111.486,67 olup ödeme koşulları bu sözleşmede belirtilen",contradicted correct answer,1
+contract_000099,penalty_amount,ocr,"₺4.459,47","54.459,47 TL","faiz işleyecektir. Cezai şart tutarı 54.459,47 olarak belirlenmiştir.",approved wrong answer,1
+contract_000099,penalty_amount,image,"₺4.459,47","4.459,47 TL","faiz işleyecektir. Cezai şart tutarı 54.459,47 olarak belirlenmiştir.",contradicted correct answer,1

@@ -1,0 +1,13 @@
+# Versions recorded by the held-out test run (results/final_test/verification_v2_summary.json
+# and the saved output of notebooks/06_frozen_final_test.ipynb). Python 3.13, Colab GPU.
+# System package: tesseract-ocr 5.3.4 with tesseract-ocr-tur.
+# Model: Qwen/Qwen2.5-VL-3B-Instruct, revision 66285546d2b821cf421d4f5eb2576359d3770cd3
+# torch==2.14.1+cu130 was preinstalled in the Colab image.
+transformers==4.57.6
+accelerate==1.16.0
+bitsandbytes==0.51.0
+qwen-vl-utils==0.0.14
+pytesseract==0.3.13
+pandas==2.2.3
+Pillow==13.0.0
+requests==2.34.2

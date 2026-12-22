@@ -28,15 +28,17 @@ The frozen held-out test used 30 documents and 60 selected monetary questions. T
 
 ## Final report and demonstration
 
-- [Report source](reports/practical_report.md); build the PDF and its three figures with `python -m pip install -r requirements-report.txt` and `python scripts/build_report.py`. Output: `output/pdf/İPEK_YZM5110_Practical.pdf`.
-- [Figure generator](scripts/build_report_figures.py) reads the saved result summaries and creates the architecture, held-out test, and exploratory OCR charts.
+- [Report source](reports/practical_report.md); build the PDF with `python -m pip install -r requirements-report.txt` and `python scripts/build_report.py`. The build needs an installed Edge, Chrome or Chromium (set `REPORT_BROWSER` if it is not found). Output: `output/pdf/İPEK_YZM5110_Practical.pdf`.
+- [Analysis script](scripts/analyze_results.py) recomputes every reported number from the committed prediction rows, checks it against the frozen test summary, and writes [`results/report_analysis/`](results/report_analysis/analysis.json). No GPU or network is needed.
+- [Figure generator](scripts/build_report_figures.py) draws the 13 report figures from that analysis.
+- Main post hoc findings: all ten wrong decisions of the multi-layout rule on the test come from OCR reading the ₺ sign as a digit, and a dotted-capital-İ casing defect in the label matching left all total-discount questions without evidence. The frozen rule and scores are unchanged.
 - [Demo instructions](docs/demo_instructions.md); replay saved results with `python scripts/demo_saved_results.py` or build an annotated GIF with `python scripts/build_demo_gif.py`.
 - [Demo video](output/demo/demo_replay.mp4) is a 13-second annotated replay of saved results, with a typical case, a verifier failure, and a missing-input case. It is a fallback for presenting the evaluation, not live model inference. Rebuild it with `python scripts/build_demo_video.py` after installing `requirements-demo-video.txt`.
 - [Held-out test analysis](docs/final_test_results.md): the multi-layout verifier did not outperform simple prediction consensus and made false contradiction decisions.
 - Post-test exploratory OCR studies: [focused input](docs/ocr_improvement_validation_results.md), [guarded hybrid](docs/ocr_hybrid_validation_results.md), and [image preprocessing](docs/ocr_preprocessing_validation_results.md). These use separate validation samples and do not replace the frozen 35/60 OCR test result.
 
 ## Reproducibility
-The repository includes executed Colab notebooks, version and seed metadata, data-access instructions, test scripts, saved predictions, and an offline demo. Run `python -m unittest discover -s tests` for the 15 core tests. Build the report with `python scripts/build_report.py`; run the saved-results demo with `python scripts/demo_saved_results.py`. Full model inference requires a Colab GPU, network access to the public dataset and checkpoint, and the versions recorded in the test summary. The submitted source is pinned by tag `practical-2026-v3`.
+The repository includes executed Colab notebooks, version and seed metadata, data-access instructions, test scripts, saved predictions, and an offline demo. Run `python -m unittest discover -s tests` for the 20 tests. Build the report with `python scripts/build_report.py`; run the saved-results demo with `python scripts/demo_saved_results.py`. Full model inference requires a Colab GPU, network access to the public dataset and checkpoint, and the versions in [`requirements-colab.txt`](requirements-colab.txt). The notebook clones the main branch; to repeat the held-out test exactly, check out commit `54dbde17673ee92b7ede840997a299ca04a50062`. The submitted source is pinned by tag `practical-2026-v4`.
 
 **Submission:** 23 December 2026. Report: `İPEK_YZM5110_Practical.pdf`.
 

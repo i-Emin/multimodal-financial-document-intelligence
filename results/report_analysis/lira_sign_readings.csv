@@ -1,0 +1,235 @@
+cohort,document_type,field,document_id,psm,reading,character,amount_correct
+fresh,invoice,vat_total,invoice_000007,3,letter or symbol,»,1
+fresh,invoice,vat_total,invoice_000007,6,letter or symbol,»,1
+fresh,invoice,vat_total,invoice_000007,11,letter or symbol,v,1
+fresh,invoice,payable_amount,invoice_000007,3,letter or symbol,»,1
+fresh,invoice,payable_amount,invoice_000007,6,letter or symbol,»,1
+fresh,invoice,payable_amount,invoice_000007,11,letter or symbol,v,1
+fresh,invoice,vat_total,invoice_000021,3,letter or symbol,»,1
+fresh,invoice,vat_total,invoice_000021,6,letter or symbol,»,1
+fresh,invoice,vat_total,invoice_000021,11,letter or symbol,v,1
+fresh,invoice,payable_amount,invoice_000021,3,letter or symbol,»,1
+fresh,invoice,payable_amount,invoice_000021,6,letter or symbol,»,1
+fresh,invoice,payable_amount,invoice_000021,11,letter or symbol,v,1
+fresh,offer,subtotal,offer_000022,3,letter or symbol,p,1
+fresh,offer,subtotal,offer_000022,6,letter or symbol,p,1
+fresh,offer,subtotal,offer_000022,11,letter or symbol,»,1
+fresh,offer,subtotal,offer_000023,6,letter or symbol,t,1
+fresh,offer,subtotal,offer_000023,11,letter or symbol,»,1
+fresh,contract,contract_amount,contract_000019,3,letter or symbol,#,1
+fresh,contract,contract_amount,contract_000019,6,letter or symbol,#,1
+fresh,contract,contract_amount,contract_000019,11,letter or symbol,v,1
+fresh,contract,penalty_amount,contract_000019,3,digit,5,0
+fresh,contract,penalty_amount,contract_000019,6,digit,5,0
+fresh,contract,penalty_amount,contract_000019,11,letter or symbol,»,1
+fresh,contract,contract_amount,contract_000024,3,letter or symbol,»,1
+fresh,contract,contract_amount,contract_000024,6,letter or symbol,»,1
+fresh,contract,contract_amount,contract_000024,11,letter or symbol,p,1
+fresh,contract,penalty_amount,contract_000024,3,letter or symbol,»,1
+fresh,contract,penalty_amount,contract_000024,6,letter or symbol,»,1
+fresh,contract,penalty_amount,contract_000024,11,digit,1,0
+expanded,invoice,vat_total,invoice_000033,3,letter or symbol,b,1
+expanded,invoice,vat_total,invoice_000033,6,letter or symbol,b,1
+expanded,invoice,vat_total,invoice_000033,11,letter or symbol,»,1
+expanded,invoice,payable_amount,invoice_000033,3,letter or symbol,b,1
+expanded,invoice,payable_amount,invoice_000033,6,letter or symbol,b,1
+expanded,invoice,payable_amount,invoice_000033,11,letter or symbol,v,1
+expanded,invoice,vat_total,invoice_000045,11,letter or symbol,t,1
+expanded,invoice,payable_amount,invoice_000045,3,letter or symbol,b,1
+expanded,invoice,payable_amount,invoice_000045,6,letter or symbol,b,1
+expanded,invoice,payable_amount,invoice_000045,11,letter or symbol,v,1
+expanded,invoice,vat_total,invoice_000046,3,letter or symbol,b,1
+expanded,invoice,vat_total,invoice_000046,6,letter or symbol,b,1
+expanded,invoice,vat_total,invoice_000046,11,letter or symbol,»,1
+expanded,invoice,payable_amount,invoice_000046,3,letter or symbol,»,1
+expanded,invoice,payable_amount,invoice_000046,6,letter or symbol,»,1
+expanded,invoice,payable_amount,invoice_000046,11,letter or symbol,v,1
+expanded,invoice,vat_total,invoice_000053,3,letter or symbol,b,1
+expanded,invoice,vat_total,invoice_000053,6,letter or symbol,b,1
+expanded,invoice,vat_total,invoice_000053,11,letter or symbol,b,1
+expanded,invoice,payable_amount,invoice_000053,3,letter or symbol,»,1
+expanded,invoice,payable_amount,invoice_000053,6,letter or symbol,»,1
+expanded,invoice,payable_amount,invoice_000053,11,letter or symbol,v,1
+expanded,invoice,vat_total,invoice_000055,3,letter or symbol,b,1
+expanded,invoice,vat_total,invoice_000055,6,letter or symbol,b,1
+expanded,invoice,vat_total,invoice_000055,11,letter or symbol,v,1
+expanded,invoice,payable_amount,invoice_000055,3,letter or symbol,b,1
+expanded,invoice,payable_amount,invoice_000055,6,letter or symbol,b,1
+expanded,invoice,payable_amount,invoice_000055,11,letter or symbol,v,1
+expanded,offer,subtotal,offer_000026,3,letter or symbol,v,1
+expanded,offer,subtotal,offer_000026,6,letter or symbol,v,1
+expanded,offer,subtotal,offer_000026,11,letter or symbol,v,1
+expanded,offer,subtotal,offer_000028,3,letter or symbol,v,1
+expanded,offer,subtotal,offer_000028,6,letter or symbol,v,1
+expanded,offer,subtotal,offer_000028,11,letter or symbol,v,1
+expanded,offer,subtotal,offer_000036,3,letter or symbol,v,1
+expanded,offer,subtotal,offer_000036,6,letter or symbol,v,1
+expanded,offer,subtotal,offer_000036,11,letter or symbol,»,1
+expanded,offer,subtotal,offer_000093,3,letter or symbol,»,1
+expanded,offer,subtotal,offer_000093,6,letter or symbol,t,1
+expanded,offer,subtotal,offer_000093,11,letter or symbol,»,1
+expanded,offer,subtotal,offer_000103,3,amount digits altered,,0
+expanded,offer,subtotal,offer_000103,6,amount digits altered,,0
+expanded,contract,contract_amount,contract_000040,3,digit,5,0
+expanded,contract,contract_amount,contract_000040,6,digit,5,0
+expanded,contract,contract_amount,contract_000040,11,letter or symbol,v,1
+expanded,contract,penalty_amount,contract_000040,3,dropped, ,1
+expanded,contract,penalty_amount,contract_000040,6,dropped, ,1
+expanded,contract,penalty_amount,contract_000040,11,dropped,,1
+expanded,contract,contract_amount,contract_000048,3,letter or symbol,t,1
+expanded,contract,contract_amount,contract_000048,6,letter or symbol,t,1
+expanded,contract,contract_amount,contract_000048,11,letter or symbol,t,1
+expanded,contract,penalty_amount,contract_000048,3,letter or symbol,p,1
+expanded,contract,penalty_amount,contract_000048,6,letter or symbol,p,1
+expanded,contract,penalty_amount,contract_000048,11,letter or symbol,p,1
+expanded,contract,contract_amount,contract_000050,6,letter or symbol,t,1
+expanded,contract,contract_amount,contract_000050,11,letter or symbol,t,1
+expanded,contract,penalty_amount,contract_000050,6,letter or symbol,t,1
+expanded,contract,penalty_amount,contract_000050,11,letter or symbol,p,1
+expanded,contract,contract_amount,contract_000058,3,digit,5,0
+expanded,contract,contract_amount,contract_000058,6,digit,5,0
+expanded,contract,contract_amount,contract_000058,11,letter or symbol,»,1
+expanded,contract,penalty_amount,contract_000058,3,amount digits altered,,0
+expanded,contract,penalty_amount,contract_000058,6,amount digits altered,,0
+expanded,contract,penalty_amount,contract_000058,11,amount digits altered,,0
+expanded,contract,contract_amount,contract_000061,3,letter or symbol,v,1
+expanded,contract,contract_amount,contract_000061,6,letter or symbol,v,1
+expanded,contract,contract_amount,contract_000061,11,letter or symbol,»,1
+expanded,contract,penalty_amount,contract_000061,3,letter or symbol,v,1
+expanded,contract,penalty_amount,contract_000061,6,letter or symbol,v,1
+expanded,contract,penalty_amount,contract_000061,11,letter or symbol,»,1
+test,invoice,vat_total,invoice_000017,3,letter or symbol,»,1
+test,invoice,vat_total,invoice_000017,6,letter or symbol,»,1
+test,invoice,vat_total,invoice_000017,11,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000017,3,letter or symbol,b,1
+test,invoice,payable_amount,invoice_000017,6,letter or symbol,b,1
+test,invoice,payable_amount,invoice_000017,11,letter or symbol,v,1
+test,invoice,vat_total,invoice_000039,3,letter or symbol,b,1
+test,invoice,vat_total,invoice_000039,6,letter or symbol,b,1
+test,invoice,vat_total,invoice_000039,11,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000039,3,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000039,6,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000039,11,letter or symbol,v,1
+test,invoice,payable_amount,invoice_000051,3,letter or symbol,b,1
+test,invoice,payable_amount,invoice_000051,6,letter or symbol,b,1
+test,invoice,payable_amount,invoice_000051,11,letter or symbol,v,1
+test,invoice,vat_total,invoice_000066,6,letter or symbol,b,1
+test,invoice,vat_total,invoice_000066,11,dropped,,1
+test,invoice,payable_amount,invoice_000066,6,letter or symbol,»,1
+test,invoice,vat_total,invoice_000080,3,letter or symbol,b,1
+test,invoice,vat_total,invoice_000080,6,letter or symbol,b,1
+test,invoice,vat_total,invoice_000080,11,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000080,3,letter or symbol,b,1
+test,invoice,payable_amount,invoice_000080,6,letter or symbol,b,1
+test,invoice,payable_amount,invoice_000080,11,letter or symbol,b,1
+test,invoice,vat_total,invoice_000081,3,letter or symbol,»,1
+test,invoice,vat_total,invoice_000081,6,letter or symbol,»,1
+test,invoice,vat_total,invoice_000081,11,dropped,,1
+test,invoice,payable_amount,invoice_000081,3,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000081,6,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000081,11,letter or symbol,v,1
+test,invoice,vat_total,invoice_000099,11,letter or symbol,b,1
+test,invoice,payable_amount,invoice_000099,3,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000099,6,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000099,11,letter or symbol,v,1
+test,invoice,vat_total,invoice_000106,3,letter or symbol,»,1
+test,invoice,vat_total,invoice_000106,6,letter or symbol,»,1
+test,invoice,vat_total,invoice_000106,11,letter or symbol,v,1
+test,invoice,payable_amount,invoice_000106,3,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000106,6,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000106,11,letter or symbol,v,1
+test,invoice,vat_total,invoice_000108,11,letter or symbol,t,1
+test,invoice,payable_amount,invoice_000108,3,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000108,6,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000108,11,letter or symbol,v,1
+test,invoice,vat_total,invoice_000113,3,letter or symbol,b,1
+test,invoice,vat_total,invoice_000113,6,letter or symbol,b,1
+test,invoice,vat_total,invoice_000113,11,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000113,3,letter or symbol,»,1
+test,invoice,payable_amount,invoice_000113,6,letter or symbol,»,1
+test,offer,subtotal,offer_000019,3,digit,5,0
+test,offer,subtotal,offer_000019,6,digit,5,0
+test,offer,subtotal,offer_000019,11,letter or symbol,t,1
+test,offer,subtotal,offer_000030,3,letter or symbol,v,1
+test,offer,subtotal,offer_000030,6,letter or symbol,v,1
+test,offer,subtotal,offer_000030,11,letter or symbol,»,1
+test,offer,subtotal,offer_000037,3,digit,5,0
+test,offer,subtotal,offer_000037,6,digit,5,0
+test,offer,subtotal,offer_000037,11,letter or symbol,t,1
+test,offer,subtotal,offer_000044,3,letter or symbol,v,1
+test,offer,subtotal,offer_000044,6,letter or symbol,v,1
+test,offer,subtotal,offer_000048,3,letter or symbol,»,1
+test,offer,subtotal,offer_000048,6,letter or symbol,»,1
+test,offer,subtotal,offer_000067,3,amount digits altered,,0
+test,offer,subtotal,offer_000067,6,amount digits altered,,0
+test,offer,subtotal,offer_000067,11,digit,1,0
+test,offer,subtotal,offer_000068,3,letter or symbol,»,1
+test,offer,subtotal,offer_000068,6,letter or symbol,»,1
+test,offer,subtotal,offer_000068,11,letter or symbol,p,1
+test,offer,subtotal,offer_000069,3,letter or symbol,»,1
+test,offer,subtotal,offer_000069,6,letter or symbol,t,1
+test,offer,subtotal,offer_000069,11,letter or symbol,»,1
+test,offer,subtotal,offer_000087,3,letter or symbol,t,1
+test,offer,subtotal,offer_000087,6,letter or symbol,t,1
+test,offer,subtotal,offer_000087,11,letter or symbol,»,1
+test,offer,subtotal,offer_000096,3,digit,5,0
+test,offer,subtotal,offer_000096,6,digit,5,0
+test,offer,subtotal,offer_000096,11,letter or symbol,»,1
+test,contract,contract_amount,contract_000002,6,letter or symbol,t,1
+test,contract,contract_amount,contract_000002,11,letter or symbol,t,1
+test,contract,penalty_amount,contract_000002,6,letter or symbol,t,1
+test,contract,penalty_amount,contract_000002,11,letter or symbol,»,1
+test,contract,contract_amount,contract_000004,3,digit,5,0
+test,contract,contract_amount,contract_000004,6,digit,5,0
+test,contract,contract_amount,contract_000004,11,letter or symbol,v,1
+test,contract,penalty_amount,contract_000004,3,letter or symbol,t,1
+test,contract,penalty_amount,contract_000004,6,letter or symbol,t,1
+test,contract,penalty_amount,contract_000004,11,letter or symbol,t,1
+test,contract,contract_amount,contract_000005,3,letter or symbol,#,1
+test,contract,contract_amount,contract_000005,6,letter or symbol,#,1
+test,contract,contract_amount,contract_000005,11,letter or symbol,»,1
+test,contract,penalty_amount,contract_000005,3,amount digits altered,,0
+test,contract,penalty_amount,contract_000005,6,letter or symbol,*,1
+test,contract,penalty_amount,contract_000005,11,letter or symbol,»,1
+test,contract,contract_amount,contract_000013,3,digit,5,0
+test,contract,contract_amount,contract_000013,6,digit,5,0
+test,contract,contract_amount,contract_000013,11,letter or symbol,v,1
+test,contract,penalty_amount,contract_000013,3,letter or symbol,»,1
+test,contract,penalty_amount,contract_000013,6,letter or symbol,»,1
+test,contract,penalty_amount,contract_000013,11,letter or symbol,»,1
+test,contract,contract_amount,contract_000063,3,digit,5,0
+test,contract,contract_amount,contract_000063,6,digit,5,0
+test,contract,contract_amount,contract_000063,11,digit,5,0
+test,contract,penalty_amount,contract_000063,3,letter or symbol,V,1
+test,contract,penalty_amount,contract_000063,6,letter or symbol,V,1
+test,contract,penalty_amount,contract_000063,11,letter or symbol,V,1
+test,contract,contract_amount,contract_000083,3,letter or symbol,t,1
+test,contract,contract_amount,contract_000083,6,letter or symbol,t,1
+test,contract,contract_amount,contract_000083,11,letter or symbol,»,1
+test,contract,penalty_amount,contract_000083,3,letter or symbol,t,1
+test,contract,penalty_amount,contract_000083,6,dropped, ,1
+test,contract,penalty_amount,contract_000083,11,letter or symbol,v,1
+test,contract,contract_amount,contract_000090,3,letter or symbol,v,1
+test,contract,contract_amount,contract_000090,6,letter or symbol,v,1
+test,contract,contract_amount,contract_000090,11,letter or symbol,t,1
+test,contract,penalty_amount,contract_000090,3,dropped, ,1
+test,contract,penalty_amount,contract_000090,6,dropped, ,1
+test,contract,penalty_amount,contract_000090,11,letter or symbol,»,1
+test,contract,contract_amount,contract_000093,3,digit,4,0
+test,contract,contract_amount,contract_000093,6,digit,4,0
+test,contract,contract_amount,contract_000093,11,digit,4,0
+test,contract,penalty_amount,contract_000093,3,digit,5,0
+test,contract,penalty_amount,contract_000093,6,digit,5,0
+test,contract,penalty_amount,contract_000093,11,digit,5,0
+test,contract,contract_amount,contract_000094,3,digit,5,0
+test,contract,contract_amount,contract_000094,6,digit,5,0
+test,contract,contract_amount,contract_000094,11,letter or symbol,t,1
+test,contract,penalty_amount,contract_000094,3,digit,5,0
+test,contract,penalty_amount,contract_000094,6,digit,5,0
+test,contract,penalty_amount,contract_000094,11,letter or symbol,»,1
+test,contract,contract_amount,contract_000099,3,digit,5,0
+test,contract,contract_amount,contract_000099,6,digit,5,0
+test,contract,contract_amount,contract_000099,11,digit,5,0
+test,contract,penalty_amount,contract_000099,3,digit,5,0
+test,contract,penalty_amount,contract_000099,6,digit,5,0
+test,contract,penalty_amount,contract_000099,11,digit,5,0
