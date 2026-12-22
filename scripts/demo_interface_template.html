@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: evidence-grounded monetary QA</title>
+<style>
+:root { --ink:#17233B; --soft:#475269; --paper:#FAFAF6; --panel:#EDF1F6; --line:#CBD3DE; --blue:#1F63BD; --bad:#B5420E; --ok:#1F63BD; }
+* { box-sizing:border-box; margin:0; }
+html { font-size:clamp(15px, 0.55vw + 0.55vh + 4px, 24px); }
+body { height:100vh; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height:1.35; }
+.mono { font-family:Consolas, "Cascadia Mono", Menlo, "Courier New", monospace; }
+header { background:var(--ink); color:#F4F6FA; padding:.7rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; }
+header h1 { font-size:1.2rem; font-weight:700; }
+header p { font-size:.9rem; color:#17233B; background:#F2B63C; padding:.2rem .7rem; border-radius:4px; font-weight:600; }
+nav { display:flex; gap:.5rem; padding:.7rem 1.5rem; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+button { font:inherit; color:inherit; cursor:pointer; border-radius:6px; }
+button:focus-visible { outline:3px solid #F2B63C; outline-offset:2px; }
+nav button { background:none; border:1px solid var(--line); padding:.35rem .85rem; }
+nav button:hover { background:var(--panel); }
+nav button[aria-current="true"] { background:var(--ink); border-color:var(--ink); color:#F4F6FA; font-weight:600; }
+main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0, 45fr) minmax(0, 55fr); gap:1.5rem; padding:1rem 1.5rem; }
+h2 { font-size:1rem; font-weight:700; }
+.left { min-height:0; display:flex; flex-direction:column; gap:.5rem; }
+.left .cap { display:flex; justify-content:space-between; gap:1rem; color:var(--soft); font-size:.85rem; }
+#viewer { flex:1; min-height:0; overflow:auto; border:1px solid var(--line); background:#fff; }
+#sheet { position:relative; width:100%; }
+#sheet img { display:block; width:100%; }
+#mark { position:absolute; border:3px solid var(--bad); }
+#close { width:100%; display:block; border:1px solid var(--line); background:#fff; }
+.right { min-height:0; overflow:auto; display:flex; flex-direction:column; gap:.75rem; }
+.question { font-size:1.45rem; font-weight:700; line-height:1.2; }
+.soft { color:var(--soft); font-size:.9rem; }
+.step { background:var(--panel); border-radius:8px; padding:.75rem 1rem; }
+.step.closed { background:none; border:1px dashed var(--line); color:var(--soft); }
+.step.closed .body { display:none; }
+.step .body { margin-top:.5rem; }
+.answers { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+.answer { background:var(--paper); border:2px solid transparent; border-radius:6px; padding:.5rem .75rem; }
+.answer.checked { border-color:var(--ink); }
+.answer .amount { font-size:1.3rem; font-weight:700; overflow-wrap:anywhere; }
+.row { display:grid; grid-template-columns:5rem 1fr; gap:.75rem; align-items:baseline; padding:.15rem 0; }
+.digit { color:var(--bad); font-weight:700; background:#FBE3D6; }
+.result { display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+.result .word { font-size:1.6rem; font-weight:700; line-height:1.2; }
+.bad { color:var(--bad); }
+.ok { color:var(--ok); }
+.others { margin-top:.6rem; border-top:1px solid var(--line); padding-top:.5rem; }
+.others .row { grid-template-columns:8rem 1fr; }
+.controls { display:flex; align-items:center; gap:.75rem; padding:.7rem 1.5rem; border-top:1px solid var(--line); }
+#next { background:var(--blue); border:1px solid var(--blue); color:#fff; font-weight:600; padding:.45rem 1.2rem; min-width:13rem; }
+#next:hover { background:#184F98; }
+#all, #restart { background:none; border:1px solid var(--line); padding:.45rem 1rem; }
+#all:hover, #restart:hover { background:var(--panel); }
+#all:disabled { color:var(--soft); background:none; cursor:default; opacity:.6; }
+.controls .soft { margin-left:auto; text-align:right; }
+@media (max-height:760px) and (min-width:901px) {
+  header, nav, .controls { padding-top:.4rem; padding-bottom:.4rem; }
+  main { padding-top:.6rem; padding-bottom:.6rem; }
+  .right { gap:.45rem; }
+  .step { padding:.45rem .9rem; }
+  .step .body { margin-top:.25rem; }
+  .answer { padding:.3rem .7rem; }
+  .answer .amount { font-size:1.1rem; }
+  .row { padding:0; }
+  .result .word { font-size:1.4rem; }
+  .others { margin-top:.35rem; padding-top:.3rem; }
+}
+@media (max-width:900px) {
+  body { height:auto; }
+  main { grid-template-columns:1fr; }
+  #viewer { flex:none; height:60vh; }
+  .right { overflow:visible; }
+  header, .controls { flex-wrap:wrap; }
+  .controls .soft { margin-left:0; text-align:left; }
+}
+</style>
+</head>
+<body>
+<header><h1>Can OCR text verify a vision model’s answer?</h1><p>Saved test results, no live model</p></header>
+<nav id="tabs" aria-label="Cases"></nav>
+<main>
+  <section class="left" aria-label="Document page">
+    <div class="cap"><span id="doc"></span><span id="condition"></span></div>
+    <div id="viewer" tabindex="0" aria-label="Page image, scrollable"><div id="sheet"><img id="page" alt=""><div id="mark"></div></div></div>
+    <p class="soft">Close-up of the amount</p>
+    <img id="close" alt="">
+  </section>
+  <section class="right" aria-live="polite">
+    <div><p class="question" id="question"></p><p class="soft" id="english"></p></div>
+    <div class="step" data-step="1"><h2>1. Model answer</h2><div class="body" id="answers"></div></div>
+    <div class="step" data-step="2"><h2>2. OCR evidence</h2><div class="body" id="evidence"></div></div>
+    <div class="step" data-step="3"><h2 id="decisionTitle">3. Decision</h2><div class="body" id="decision"></div></div>
+  </section>
+</main>
+<div class="controls">
+  <button id="next" type="button"></button>
+  <button id="all" type="button">Show all</button>
+  <button id="restart" type="button">Restart case</button>
+  <p class="soft">Keys: → next, ← back, 1 to 5 case<br>Pages: TR-DocVQA-Synth, synthetic, CC BY 4.0, blank and blurred versions made for the test</p>
+</div>
+<script>
+const CASES = __CASES__;
+const $ = id => document.getElementById(id);
+let current = 0, step = 0;
+
+function el(tag, className, ...children) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.append(...children);
+  return node;
+}
+// [before, false first digit, after]: the false digit is also described for screen readers.
+function amount(parts, className) {
+  const node = el('span', className, parts[0]);
+  if (parts[1]) {
+    const digit = el('span', 'digit', parts[1]);
+    digit.title = 'False first digit';
+    node.append(digit, parts[2]);
+  }
+  return node;
+}
+function outcome(decision, correct) {
+  if (decision === 'supported') return correct ? ['Approves the correct answer', 'ok'] : ['Approves the wrong amount', 'bad'];
+  if (decision === 'contradicted') return correct ? ['Contradicts the correct answer', 'bad'] : ['Contradicts the wrong amount', 'ok'];
+  return [correct ? 'Asks a person (the answer was correct)' : 'Asks a person (the answer was wrong)', ''];
+}
+function headline(c) {
+  if (c.probe === 'blank_page') return ['No amount to approve', 'ok', 'The model did not invent an amount.'];
+  if (c.probe) return ['The format gate approves it', 'bad', 'The answer is wrong, but it is one valid amount.'];
+  const d = c.decisions.proposed;
+  if (d === 'supported') return c.correct
+    ? ['Supported', 'ok', 'The answer is correct and OCR agrees.']
+    : ['Supported', 'bad', 'The answer is wrong, and now it looks verified.'];
+  return ['Contradicted', c.correct ? 'bad' : 'ok', c.correct
+    ? 'The answer is correct. The rule trusted the wrong OCR amount.' : 'The answer is wrong and the rule caught it.'];
+}
+
+function fill(c) {
+  $('doc').textContent = c.document;
+  $('condition').textContent = c.probe === 'blank_page' ? 'Input: blank page' : c.probe ? 'Input: page blurred, radius 3 px' : 'Input: original page';
+  $('sheet').style.aspectRatio = '1 / ' + c.images.ratio;  // known height before the image is decoded
+  $('page').src = c.images.page;
+  $('page').alt = c.probe === 'blank_page' ? 'Blank page' : 'Page ' + c.document + (c.probe ? ', blurred' : '');
+  $('close').src = c.images.close;
+  $('close').alt = c.probe === 'blank_page' ? 'Blank area' : 'Close-up of the printed amount ' + c.reference;
+  const [left, top, width, height] = c.images.mark;
+  Object.assign($('mark').style, {left: left + '%', top: top + '%', width: width + '%', height: height + '%',
+    display: c.probe === 'blank_page' ? 'none' : 'block'});
+  $('question').textContent = c.question;
+  $('english').textContent = c.english;
+
+  const names = {image: 'From the page image', ocr: 'From the OCR text'};
+  const cards = Object.keys(names).filter(arm => c.answers[arm]).map(arm => {
+    const checked = arm === c.arm;
+    return el('div', 'answer' + (checked ? ' checked' : ''),
+      el('p', 'soft', names[arm] + (checked && !c.probe ? ', checked in this case' : '')),
+      el('p', 'amount mono', amount(c.answers[arm])));
+  });
+  $('answers').replaceChildren(el('div', 'answers', ...cards));
+
+  $('evidence').replaceChildren(...(c.evidence
+    ? c.evidence.map(e => el('div', 'row', el('span', 'soft', 'Mode ' + e.mode),
+        e.line ? amount(e.line, 'mono') : el('span', 'soft', 'No amount found')))
+    : [el('p', '', 'OCR was not run on this page. This test changed the image input only.')]));
+
+  $('decisionTitle').textContent = c.probe ? '3. Decision' : '3. Decision of the proposed rule';
+  const [word, tone, reason] = headline(c);
+  const box = [el('div', 'result', el('span', 'word ' + tone, word), el('span', '', reason)),
+    el('p', 'soft', c.probe === 'blank_page' ? 'The original page says ' + c.reference : 'The page says ' + c.reference)];
+  const others = [['format_gate', 'Format gate'], ['consensus', 'Consensus'], ['single_layout', 'Single layout']]
+    .filter(([key]) => c.decisions[key] && !c.probe);
+  if (others.length) box.push(el('div', 'others', el('p', 'soft', 'Other checks on the same answer'),
+    ...others.map(([key, name]) => { const [text, t] = outcome(c.decisions[key], c.correct);
+      return el('div', 'row', el('span', '', name), el('span', t, text)); })));
+  $('decision').replaceChildren(...box);
+}
+function draw() {
+  [...$('tabs').children].forEach((tab, i) => tab.setAttribute('aria-current', i === current));
+  document.querySelectorAll('.step').forEach(node => node.classList.toggle('closed', Number(node.dataset.step) > step));
+  $('next').textContent = ['Show the answer', 'Show the OCR evidence', 'Show the decision',
+    current < CASES.length - 1 ? 'Next case' : 'Back to case 1'][step];
+  $('all').disabled = step === 3;
+  if (step) document.querySelector('[data-step="' + step + '"]').scrollIntoView({block: 'nearest'});
+}
+function open(index, at = 0) {
+  current = index; step = at;
+  fill(CASES[current]); draw();
+  const c = CASES[current], viewer = $('viewer');
+  const height = viewer.clientWidth * c.images.ratio;
+  viewer.scrollTop = c.probe === 'blank_page' ? 0 : height * c.images.mark[1] / 100 - viewer.clientHeight * 0.55;
+  document.querySelector('.right').scrollTop = 0;
+}
+function forward() { if (step < 3) { step++; draw(); } else open((current + 1) % CASES.length); }
+function back() { if (step > 0) { step--; draw(); } else if (current > 0) open(current - 1, 3); }
+
+CASES.forEach((c, i) => {
+  const tab = el('button', '', (i + 1) + '. ' + c.tab);
+  tab.type = 'button'; tab.onclick = () => open(i);
+  $('tabs').append(tab);
+});
+$('next').onclick = forward;
+$('all').onclick = () => { step = 3; draw(); };
+$('restart').onclick = () => open(current);
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); forward(); }
+  else if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); back(); }
+  else if (event.key >= '1' && event.key <= String(CASES.length)) open(Number(event.key) - 1);
+});
+// #case-2 opens a case, #case-2-all opens it with every step shown.
+const link = location.hash.match(/^#case-(\d)(-all)?$/);
+open(link && CASES[link[1] - 1] ? link[1] - 1 : 0, link && link[2] ? 3 : 0);
+</script>
+</body>
+</html>
